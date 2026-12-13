@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CartCheck</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f172a; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  .logo { display: flex; align-items: center; gap: 18px; font-size: 64px; font-weight: 800; }
+  .tag { font-size: 28px; color: #cbd5e1; }
+  .links { margin-top: 18px; font-size: 22px; color: #93c5fd; line-height: 1.6; }
+  .next { margin-top: 8px; font-size: 20px; color: #94a3b8; max-width: 900px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><svg width="72" height="72" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="44" rx="6" fill="#1d4ed8"/><rect x="6" y="8" width="52" height="10" rx="3" fill="#1e3a8a"/><path d="M22 36l7 7 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CartCheck</div>
+  <div class="tag">One photo → the contaminants, the city's own rule, a feedback tag.</div>
+  <div class="next">Next: a three-arm pilot with a city recycling team · more rule packs · weight estimates from MRF audits</div>
+  <div class="links" id="links"></div>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.getElementById('links').innerHTML = [p.get('demo'), p.get('repo')].filter(Boolean).join('<br>');
+</script>
+</body>
+</html>

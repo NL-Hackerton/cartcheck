@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CartCheck — the problem</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f172a; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { box-sizing: border-box; height: 100%; padding: 64px 88px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  h1 { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -0.5px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .stat { background: #1e293b; border-radius: 16px; padding: 28px; opacity: 0; transform: translateY(16px); animation: in 0.6s ease-out forwards; }
+  .stat:nth-child(2) { animation-delay: 4.5s; }
+  .stat:nth-child(3) { animation-delay: 11s; }
+  .stat:nth-child(1) { animation-delay: 0.4s; }
+  .num { font-size: 64px; font-weight: 800; color: #fbbf24; line-height: 1; }
+  .label { margin-top: 12px; font-size: 22px; line-height: 1.35; }
+  .src { margin-top: 14px; font-size: 14px; color: #94a3b8; }
+  .foot { font-size: 22px; color: #cbd5e1; opacity: 0; animation: in 0.6s ease-out 15.5s forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Contamination starts at the curb</h1>
+  <div class="stats">
+    <div class="stat">
+      <div class="num">16.9%</div>
+      <div class="label">average contamination arriving at U.S. recycling facilities</div>
+      <div class="src">The Recycling Partnership (2020), cited in OSTI report 3015366</div>
+    </div>
+    <div class="stat">
+      <div class="num">Oops tags</div>
+      <div class="label">cities already send staff to open carts and leave feedback</div>
+      <div class="src">Recycling Partnership "Feet on the Street" cart tagging</div>
+    </div>
+    <div class="stat">
+      <div class="num">−22.5%</div>
+      <div class="label">contamination after personalized cart feedback in East Lansing, MI</div>
+      <div class="src">The Recycling Partnership case study (three-arm design)</div>
+    </div>
+  </div>
+  <div class="foot">But manual audits are slow, and tags rarely say exactly what was wrong — or why.</div>
+</div>
+</body>
+</html>

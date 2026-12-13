@@ -1,0 +1,136 @@
+{
+  "id": "sf",
+  "name": "San Francisco",
+  "agency": "Recology San Francisco",
+  "checked": "2026-12-14",
+  "cartNote": "San Francisco uses a single blue recycling cart. Recyclables must be loose, clean and dry.",
+  "guide": "wgw",
+  "sources": {
+    "wgw": {
+      "title": "Recology San Francisco: What Goes Where (page modified 2026-12-08)",
+      "url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+    }
+  },
+  "rules": {
+    "plastic_bag": {
+      "verdict": "reject",
+      "where": "Trash (do not bag recyclables)",
+      "source": "wgw",
+      "quote": "Recyclables should be loose, meaning not within a plastic bag, as well as clean and dry. Rigid plastics go in the recycling; plastic bags and other film or flimsy plastics go in the trash."
+    },
+    "plastic_film": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "wgw",
+      "quote": "Plastic bags and plastic film"
+    },
+    "foam": {
+      "verdict": "reject",
+      "where": "Trash (large clean blocks: transfer station)",
+      "source": "wgw",
+      "quote": "Unacceptable Recycling Materials: ... Styrofoam"
+    },
+    "food_waste": {
+      "verdict": "reject",
+      "where": "Green compost cart",
+      "source": "wgw",
+      "quote": "Unacceptable Recycling Materials: ... Food scraps"
+    },
+    "pizza_box": {
+      "verdict": "reject",
+      "where": "Green compost cart",
+      "source": "wgw",
+      "quote": "Soiled paper (paper plates, napkins, tissues, towels, take-out boxes, and greasy pizza boxes)"
+    },
+    "tissue": {
+      "verdict": "reject",
+      "where": "Green compost cart",
+      "source": "wgw",
+      "quote": "Soiled paper (paper plates, napkins, tissues, towels, take-out boxes, and greasy pizza boxes)"
+    },
+    "textile": {
+      "verdict": "reject",
+      "where": "Donate to a shelter or thrift store",
+      "source": "wgw",
+      "quote": "Clothing/Fabric ( we suggest donating to a shelter or thrift store)"
+    },
+    "tangler": {
+      "verdict": "check",
+      "where": "Not named on this page; hoses and cords are not on the acceptable list",
+      "source": "wgw",
+      "quote": "Recyclables should be loose, meaning not within a plastic bag, as well as clean and dry."
+    },
+    "battery": {
+      "verdict": "reject",
+      "where": "Special disposal (household hazardous waste)",
+      "source": "wgw",
+      "quote": "Unacceptable Recycling Materials: Batteries"
+    },
+    "electronics": {
+      "verdict": "reject",
+      "where": "Special disposal (e-waste)",
+      "source": "wgw",
+      "quote": "Unacceptable Recycling Materials: ... Electronics"
+    },
+    "glassware": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "wgw",
+      "quote": "Ceramic dishware or glassware"
+    },
+    "plastic_bottle": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Bottles (leave caps on)"
+    },
+    "plastic_container": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Containers and clamshells ... Cups and plates (plastic only, no Styrofoam) ... Tubs and lids"
+    },
+    "metal_can": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Aluminum cans ... Steel (tin) cans"
+    },
+    "foil": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Aluminum foil and trays (ball foil up to softball size)"
+    },
+    "glass_bottle": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Glass bottles and jars only (metal caps and lids too)"
+    },
+    "carton": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Soup cartons and juice boxes Paper milk, juice, and other beverage cartons"
+    },
+    "paper_cup": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Empty coffee cups"
+    },
+    "cardboard": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Cardboard (non-waxed) Cereal boxes and Paperboard (remove plastic liner)"
+    },
+    "paper": {
+      "verdict": "accept",
+      "where": "Blue recycling cart",
+      "source": "wgw",
+      "quote": "Office paper ... Junk mail and magazines Newspapers"
+    }
+  }
+}

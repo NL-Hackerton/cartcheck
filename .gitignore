@@ -1,0 +1,7 @@
+node_modules/
+dist/
+app/public/models/
+eval/.venv/
+__pycache__/
+data/taco/images*/
+.DS_Store

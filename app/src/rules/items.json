@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "description": "Item vocabulary shared by the web app and the evaluation scripts. Stage 1: OWLv2 proposes boxes with the text queries listed per item; a box is a candidate when its score reaches the item's threshold. Stage 2: SigLIP 2 compares each candidate crop with every item and a few background descriptions; the probability of the proposed item decides whether the box is shown (minProbability) and whether a not-accepted item counts without the auditor's confirmation (autoProbability). Queries were pruned on the TACO dev split (eval/prune_queries.py); the probability cut-offs were chosen on eval/cartset and their held-out performance estimated by cross-validation (eval/verify_eval.py).",
+  "verification": {
+    "maxCandidates": 40,
+    "cropPadding": 0.15,
+    "minProbability": 0.2,
+    "autoProbability": 0.4
+  },
+  "items": [
+    {
+      "id": "plastic_bag",
+      "label": "Plastic bag",
+      "queries": [
+        "a plastic shopping bag",
+        "a trash bag"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "plastic_film",
+      "label": "Plastic film / wrapper",
+      "queries": [
+        "a plastic wrapper",
+        "a chip bag",
+        "a candy wrapper",
+        "plastic film"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "foam",
+      "label": "Foam / Styrofoam",
+      "queries": [
+        "a styrofoam container",
+        "a piece of styrofoam"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "food_waste",
+      "label": "Food scraps",
+      "queries": [
+        "food scraps",
+        "leftover food",
+        "a banana peel"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "pizza_box",
+      "label": "Pizza box",
+      "queries": [
+        "a pizza box"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "tissue",
+      "label": "Napkin / tissue / paper towel",
+      "queries": [
+        "a used paper napkin",
+        "a paper towel"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "textile",
+      "label": "Clothing / fabric",
+      "queries": [
+        "a piece of clothing",
+        "a piece of fabric",
+        "a shoe"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "tangler",
+      "label": "Hose / cable / rope",
+      "queries": [
+        "a garden hose",
+        "an electrical cable",
+        "a rope"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "battery",
+      "label": "Battery",
+      "queries": [
+        "a battery"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics",
+      "queries": [
+        "an electronic device",
+        "a mobile phone",
+        "a phone charger"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "glassware",
+      "label": "Drinking glass / ceramic",
+      "queries": [
+        "a drinking glass",
+        "a ceramic mug",
+        "a broken plate"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "plastic_bottle",
+      "label": "Plastic bottle / jug",
+      "queries": [
+        "a plastic bottle",
+        "a plastic jug"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "plastic_container",
+      "label": "Rigid plastic container / cup",
+      "queries": [
+        "a plastic food container",
+        "a plastic cup",
+        "a yogurt tub",
+        "a plastic lid"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "metal_can",
+      "label": "Metal can",
+      "queries": [
+        "an aluminum can",
+        "a drink can"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "foil",
+      "label": "Aluminum foil / tray",
+      "queries": [
+        "aluminum foil"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "glass_bottle",
+      "label": "Glass bottle / jar",
+      "queries": [
+        "a glass bottle",
+        "a glass jar"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "carton",
+      "label": "Beverage carton",
+      "queries": [
+        "a milk carton"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "paper_cup",
+      "label": "Paper cup",
+      "queries": [
+        "a paper coffee cup"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "cardboard",
+      "label": "Cardboard / paperboard box",
+      "queries": [
+        "a cardboard box",
+        "a piece of cardboard",
+        "a cereal box"
+      ],
+      "threshold": 0.1
+    },
+    {
+      "id": "paper",
+      "label": "Paper / newspaper / mail",
+      "queries": [
+        "a sheet of paper",
+        "an envelope"
+      ],
+      "threshold": 0.1
+    }
+  ]
+}

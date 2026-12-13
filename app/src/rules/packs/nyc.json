@@ -1,0 +1,148 @@
+{
+  "id": "nyc",
+  "name": "New York City",
+  "agency": "NYC Department of Sanitation (DSNY)",
+  "checked": "2026-12-14",
+  "cartNote": "NYC collects metal/glass/plastic/cartons and mixed paper/cardboard as two recycling streams. CartCheck audits contamination only; it does not check stream separation.",
+  "guide": "mgp",
+  "sources": {
+    "mgp": {
+      "title": "DSNY: Metal, Glass, Plastic, and Cartons",
+      "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page"
+    },
+    "paper": {
+      "title": "DSNY: Mixed Paper and Cardboard",
+      "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page"
+    },
+    "compost": {
+      "title": "DSNY: Curbside Composting",
+      "url": "https://www.nyc.gov/site/dsny/collection/residents/curbside-composting.page"
+    },
+    "textiles": {
+      "title": "DSNY: Clothing, Household Fabrics, and Accessories",
+      "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/clothing-household-fabrics-accessories.page"
+    }
+  },
+  "rules": {
+    "plastic_bag": {
+      "verdict": "reject",
+      "where": "Trash (clear bags may only be used as the container that holds recyclables)",
+      "source": "mgp",
+      "quote": "Soft plastics (plastic bags, bubble wrap, plastic mailing envelopes, candy and snack wrappers)"
+    },
+    "plastic_film": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "mgp",
+      "quote": "Soft plastics (plastic bags, bubble wrap, plastic mailing envelopes, candy and snack wrappers)"
+    },
+    "foam": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "mgp",
+      "quote": "Foam products (Styrofoam, packing peanuts)"
+    },
+    "food_waste": {
+      "verdict": "reject",
+      "where": "Curbside compost (brown bin)",
+      "source": "compost",
+      "quote": "ALL food scraps, including meat, bones, shells, and dairy"
+    },
+    "pizza_box": {
+      "verdict": "accept",
+      "where": "Paper recycling (lightly soiled only)",
+      "source": "paper",
+      "quote": "paper cups (empty and dry), and lightly-soiled pizza boxes"
+    },
+    "tissue": {
+      "verdict": "reject",
+      "where": "Curbside compost (brown bin) or trash",
+      "source": "paper",
+      "quote": "Soft tissues, napkins, paper towels"
+    },
+    "textile": {
+      "verdict": "reject",
+      "where": "Textile drop-off or donation",
+      "source": "textiles",
+      "quote": "you can also bring them to thrift stores, retail take-back programs, textile recyclers, and drop-off bins"
+    },
+    "tangler": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "mgp",
+      "quote": "Tanglers (cables, wires, extension cords, string lights, garden hoses, window blinds)"
+    },
+    "battery": {
+      "verdict": "reject",
+      "where": "Special disposal (battery drop-off)",
+      "source": "mgp",
+      "quote": "Lithium-ion and other non-alkaline batteries"
+    },
+    "electronics": {
+      "verdict": "reject",
+      "where": "E-waste drop-off",
+      "source": "mgp",
+      "quote": "Electronics/e-waste"
+    },
+    "glassware": {
+      "verdict": "reject",
+      "where": "Trash",
+      "source": "mgp",
+      "quote": "Drinking glasses, eyeglasses, glass furniture, mirrors, windows, and light bulbs"
+    },
+    "plastic_bottle": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling",
+      "source": "mgp",
+      "quote": "This includes food and drink containers, caps and lids, cups and bowls"
+    },
+    "plastic_container": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling",
+      "source": "mgp",
+      "quote": "This includes food and drink containers, caps and lids, cups and bowls"
+    },
+    "metal_can": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling",
+      "source": "mgp",
+      "quote": "You can recycle all kinds of metal."
+    },
+    "foil": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling",
+      "source": "mgp",
+      "quote": "This includes aluminum foil and trays"
+    },
+    "glass_bottle": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling",
+      "source": "mgp",
+      "quote": "You can recycle glass bottles and jars."
+    },
+    "carton": {
+      "verdict": "accept",
+      "where": "Metal/glass/plastic recycling (not with paper)",
+      "source": "mgp",
+      "quote": "You can recycle beverage and liquid food cartons like milk and soup cartons and juice boxes."
+    },
+    "paper_cup": {
+      "verdict": "accept",
+      "where": "Paper recycling (empty and dry)",
+      "source": "paper",
+      "quote": "paper cups (empty and dry)"
+    },
+    "cardboard": {
+      "verdict": "accept",
+      "where": "Paper recycling (flatten and bundle)",
+      "source": "paper",
+      "quote": "You can recycle corrugated cardboard, shipping, shoe, and gift boxes"
+    },
+    "paper": {
+      "verdict": "accept",
+      "where": "Paper recycling",
+      "source": "paper",
+      "quote": "You can recycle newspapers and magazines, white and colored paper (staples are ok), envelopes"
+    }
+  }
+}

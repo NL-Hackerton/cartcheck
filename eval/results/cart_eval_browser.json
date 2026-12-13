@@ -1,0 +1,5416 @@
+{
+ "dataset": "41 openly licensed photos (eval/cartset/attribution.json), single-annotator image-level labels",
+ "model": "OWLv2 (onnx-community, 4-bit) + SigLIP 2 base image tower (4-bit weights, fp32 activations) on WebGPU, via bench.html",
+ "verification": {
+  "maxCandidates": 40,
+  "cropPadding": 0.15,
+  "minProbability": 0.2,
+  "autoProbability": 0.4
+ },
+ "presence": {
+  "plastic_bag": {
+   "positives": 18,
+   "precision": 0.6842105263157895,
+   "recall": 0.7222222222222222,
+   "tp": 13,
+   "fp": 6,
+   "fn": 5
+  },
+  "plastic_film": {
+   "positives": 5,
+   "precision": 0.2,
+   "recall": 0.2,
+   "tp": 1,
+   "fp": 4,
+   "fn": 4
+  },
+  "foam": {
+   "positives": 2,
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "tp": 2,
+   "fp": 4,
+   "fn": 0
+  },
+  "food_waste": {
+   "positives": 3,
+   "precision": 0.25,
+   "recall": 0.3333333333333333,
+   "tp": 1,
+   "fp": 3,
+   "fn": 2
+  },
+  "pizza_box": {
+   "positives": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1,
+   "fn": 2
+  },
+  "tissue": {
+   "positives": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1,
+   "fn": 2
+  },
+  "textile": {
+   "positives": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 2,
+   "fn": 1
+  },
+  "electronics": {
+   "positives": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1,
+   "fn": 2
+  },
+  "glassware": {
+   "positives": 0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0
+  },
+  "plastic_bottle": {
+   "positives": 19,
+   "precision": 0.7727272727272727,
+   "recall": 0.8947368421052632,
+   "tp": 17,
+   "fp": 5,
+   "fn": 2
+  },
+  "plastic_container": {
+   "positives": 6,
+   "precision": 0.2,
+   "recall": 0.5,
+   "tp": 3,
+   "fp": 12,
+   "fn": 3
+  },
+  "metal_can": {
+   "positives": 18,
+   "precision": 0.75,
+   "recall": 1.0,
+   "tp": 18,
+   "fp": 6,
+   "fn": 0
+  },
+  "foil": {
+   "positives": 2,
+   "precision": 1.0,
+   "recall": 0.5,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1
+  },
+  "glass_bottle": {
+   "positives": 8,
+   "precision": 0.7142857142857143,
+   "recall": 0.625,
+   "tp": 5,
+   "fp": 2,
+   "fn": 3
+  },
+  "carton": {
+   "positives": 0,
+   "precision": 0.0,
+   "recall": null,
+   "tp": 0,
+   "fp": 2,
+   "fn": 0
+  },
+  "paper_cup": {
+   "positives": 3,
+   "precision": 1.0,
+   "recall": 0.3333333333333333,
+   "tp": 1,
+   "fp": 0,
+   "fn": 2
+  },
+  "cardboard": {
+   "positives": 11,
+   "precision": 0.5,
+   "recall": 0.7272727272727273,
+   "tp": 8,
+   "fp": 8,
+   "fn": 3
+  },
+  "paper": {
+   "positives": 8,
+   "precision": 1.0,
+   "recall": 0.125,
+   "tp": 1,
+   "fp": 0,
+   "fn": 7
+  }
+ },
+ "cities": {
+  "nyc": {
+   "photos": 41,
+   "contaminated": 25,
+   "auto_confusion": {
+    "tp": 18,
+    "fp": 5,
+    "fn": 7,
+    "tn": 11
+   },
+   "auto_recall": 0.72,
+   "auto_precision": 0.782608695652174,
+   "any_recall": 0.88,
+   "clean_passed": 11,
+   "clean_total": 16,
+   "review_share": 0.2682926829268293,
+   "misses": [
+    {
+     "image": "c0082",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "metal_can"
+     ]
+    },
+    {
+     "image": "c0243",
+     "labelled": [
+      "food_waste"
+     ],
+     "detected": []
+    },
+    {
+     "image": "c1085",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "paper_cup"
+     ]
+    }
+   ],
+   "false_alarms": [
+    {
+     "image": "c0295",
+     "flagged": [
+      "plastic_bag",
+      "plastic_film"
+     ],
+     "labelled": [
+      "foil",
+      "cardboard",
+      "plastic_bottle"
+     ]
+    },
+    {
+     "image": "c0306",
+     "flagged": [
+      "food_waste"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "plastic_container"
+     ]
+    },
+    {
+     "image": "c0463",
+     "flagged": [
+      "plastic_bag"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "glass_bottle",
+      "paper"
+     ]
+    },
+    {
+     "image": "c0520",
+     "flagged": [
+      "plastic_film"
+     ],
+     "labelled": [
+      "plastic_bottle",
+      "glass_bottle"
+     ]
+    },
+    {
+     "image": "c1006",
+     "flagged": [
+      "foam"
+     ],
+     "labelled": [
+      "glass_bottle",
+      "paper",
+      "metal_can"
+     ]
+    }
+   ]
+  },
+  "seattle": {
+   "photos": 41,
+   "contaminated": 25,
+   "auto_confusion": {
+    "tp": 16,
+    "fp": 6,
+    "fn": 9,
+    "tn": 10
+   },
+   "auto_recall": 0.64,
+   "auto_precision": 0.7272727272727273,
+   "any_recall": 0.8,
+   "clean_passed": 10,
+   "clean_total": 16,
+   "review_share": 0.2682926829268293,
+   "misses": [
+    {
+     "image": "c0082",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "metal_can"
+     ]
+    },
+    {
+     "image": "c0243",
+     "labelled": [
+      "food_waste"
+     ],
+     "detected": []
+    },
+    {
+     "image": "c0531",
+     "labelled": [
+      "food_waste",
+      "plastic_film",
+      "tissue"
+     ],
+     "detected": [
+      "cardboard",
+      "carton",
+      "metal_can",
+      "plastic_bottle",
+      "plastic_container",
+      "textile"
+     ]
+    },
+    {
+     "image": "c1055",
+     "labelled": [
+      "pizza_box"
+     ],
+     "detected": [
+      "cardboard",
+      "glass_bottle",
+      "metal_can"
+     ]
+    },
+    {
+     "image": "c1085",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "paper_cup"
+     ]
+    }
+   ],
+   "false_alarms": [
+    {
+     "image": "c0048",
+     "flagged": [
+      "plastic_bag"
+     ],
+     "labelled": [
+      "textile",
+      "plastic_container",
+      "plastic_bottle"
+     ]
+    },
+    {
+     "image": "c0295",
+     "flagged": [
+      "plastic_bag",
+      "plastic_film"
+     ],
+     "labelled": [
+      "foil",
+      "cardboard",
+      "plastic_bottle"
+     ]
+    },
+    {
+     "image": "c0306",
+     "flagged": [
+      "food_waste"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "plastic_container"
+     ]
+    },
+    {
+     "image": "c0463",
+     "flagged": [
+      "plastic_bag"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "glass_bottle",
+      "paper"
+     ]
+    },
+    {
+     "image": "c0520",
+     "flagged": [
+      "plastic_film"
+     ],
+     "labelled": [
+      "plastic_bottle",
+      "glass_bottle"
+     ]
+    },
+    {
+     "image": "c1006",
+     "flagged": [
+      "foam"
+     ],
+     "labelled": [
+      "glass_bottle",
+      "paper",
+      "metal_can"
+     ]
+    }
+   ]
+  },
+  "sf": {
+   "photos": 41,
+   "contaminated": 26,
+   "auto_confusion": {
+    "tp": 18,
+    "fp": 5,
+    "fn": 8,
+    "tn": 10
+   },
+   "auto_recall": 0.6923076923076923,
+   "auto_precision": 0.782608695652174,
+   "any_recall": 0.8461538461538461,
+   "clean_passed": 10,
+   "clean_total": 15,
+   "review_share": 0.2682926829268293,
+   "misses": [
+    {
+     "image": "c0082",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "metal_can"
+     ]
+    },
+    {
+     "image": "c0243",
+     "labelled": [
+      "food_waste"
+     ],
+     "detected": []
+    },
+    {
+     "image": "c1055",
+     "labelled": [
+      "pizza_box"
+     ],
+     "detected": [
+      "cardboard",
+      "glass_bottle",
+      "metal_can"
+     ]
+    },
+    {
+     "image": "c1085",
+     "labelled": [
+      "plastic_bag"
+     ],
+     "detected": [
+      "paper_cup"
+     ]
+    }
+   ],
+   "false_alarms": [
+    {
+     "image": "c0295",
+     "flagged": [
+      "plastic_bag",
+      "plastic_film"
+     ],
+     "labelled": [
+      "foil",
+      "cardboard",
+      "plastic_bottle"
+     ]
+    },
+    {
+     "image": "c0306",
+     "flagged": [
+      "food_waste"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "plastic_container"
+     ]
+    },
+    {
+     "image": "c0463",
+     "flagged": [
+      "plastic_bag"
+     ],
+     "labelled": [
+      "metal_can",
+      "plastic_bottle",
+      "glass_bottle",
+      "paper"
+     ]
+    },
+    {
+     "image": "c0520",
+     "flagged": [
+      "plastic_film"
+     ],
+     "labelled": [
+      "plastic_bottle",
+      "glass_bottle"
+     ]
+    },
+    {
+     "image": "c1006",
+     "flagged": [
+      "foam"
+     ],
+     "labelled": [
+      "glass_bottle",
+      "paper",
+      "metal_can"
+     ]
+    }
+   ]
+  }
+ },
+ "predictions": {
+  "c0009": {
+   "any": [
+    "cardboard",
+    "paper",
+    "plastic_bag"
+   ],
+   "auto": [
+    "cardboard",
+    "plastic_bag"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.875,
+     "box": [
+      362,
+      233,
+      491,
+      374
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.292,
+     "box": [
+      652,
+      503,
+      764,
+      596
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.712,
+     "box": [
+      566,
+      220,
+      619,
+      304
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.208,
+     "box": [
+      576,
+      208,
+      635,
+      255
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.413,
+     "box": [
+      511,
+      204,
+      567,
+      279
+     ]
+    },
+    {
+     "item": "paper",
+     "probability": 0.226,
+     "box": [
+      184,
+      527,
+      240,
+      551
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.471,
+     "box": [
+      366,
+      556,
+      426,
+      600
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.611,
+     "box": [
+      571,
+      529,
+      681,
+      601
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.875,
+     "box": [
+      408,
+      181,
+      501,
+      253
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.34,
+     "box": [
+      578,
+      502,
+      656,
+      634
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.788,
+     "box": [
+      583,
+      456,
+      635,
+      497
+     ]
+    }
+   ]
+  },
+  "c0014": {
+   "any": [
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.529,
+     "box": [
+      280,
+      56,
+      406,
+      167
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.29,
+     "box": [
+      390,
+      226,
+      434,
+      276
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.252,
+     "box": [
+      693,
+      533,
+      830,
+      651
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.266,
+     "box": [
+      24,
+      580,
+      161,
+      706
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.342,
+     "box": [
+      380,
+      222,
+      420,
+      272
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.937,
+     "box": [
+      815,
+      0,
+      945,
+      228
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.957,
+     "box": [
+      723,
+      152,
+      849,
+      484
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.961,
+     "box": [
+      525,
+      535,
+      686,
+      754
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.209,
+     "box": [
+      326,
+      142,
+      420,
+      225
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.743,
+     "box": [
+      519,
+      9,
+      715,
+      134
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.356,
+     "box": [
+      261,
+      2,
+      389,
+      63
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.403,
+     "box": [
+      119,
+      306,
+      208,
+      393
+     ]
+    }
+   ]
+  },
+  "c0048": {
+   "any": [
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.354,
+     "box": [
+      328,
+      230,
+      374,
+      282
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.25,
+     "box": [
+      367,
+      251,
+      418,
+      291
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.462,
+     "box": [
+      330,
+      227,
+      413,
+      293
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.361,
+     "box": [
+      157,
+      241,
+      329,
+      341
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.407,
+     "box": [
+      2,
+      4,
+      139,
+      139
+     ]
+    }
+   ]
+  },
+  "c0082": {
+   "any": [
+    "metal_can"
+   ],
+   "auto": [
+    "metal_can"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.349,
+     "box": [
+      799,
+      592,
+      875,
+      657
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.428,
+     "box": [
+      591,
+      761,
+      650,
+      809
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.276,
+     "box": [
+      953,
+      456,
+      986,
+      491
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.954,
+     "box": [
+      204,
+      615,
+      285,
+      655
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.754,
+     "box": [
+      660,
+      540,
+      706,
+      582
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.635,
+     "box": [
+      617,
+      489,
+      674,
+      533
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.747,
+     "box": [
+      183,
+      642,
+      252,
+      684
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.91,
+     "box": [
+      594,
+      453,
+      663,
+      497
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.728,
+     "box": [
+      497,
+      452,
+      550,
+      490
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.993,
+     "box": [
+      643,
+      783,
+      727,
+      839
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.976,
+     "box": [
+      865,
+      561,
+      930,
+      608
+     ]
+    }
+   ]
+  },
+  "c0089": {
+   "any": [
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.671,
+     "box": [
+      386,
+      609,
+      501,
+      688
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.306,
+     "box": [
+      31,
+      654,
+      164,
+      829
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.721,
+     "box": [
+      556,
+      607,
+      761,
+      723
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.815,
+     "box": [
+      464,
+      627,
+      554,
+      703
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.698,
+     "box": [
+      340,
+      591,
+      486,
+      661
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.305,
+     "box": [
+      388,
+      609,
+      487,
+      653
+     ]
+    }
+   ]
+  },
+  "c0106": {
+   "any": [
+    "food_waste",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.317,
+     "box": [
+      623,
+      364,
+      712,
+      421
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.364,
+     "box": [
+      157,
+      206,
+      207,
+      311
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.851,
+     "box": [
+      202,
+      460,
+      287,
+      542
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.227,
+     "box": [
+      207,
+      221,
+      377,
+      337
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.506,
+     "box": [
+      705,
+      268,
+      861,
+      381
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.305,
+     "box": [
+      665,
+      290,
+      792,
+      384
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.202,
+     "box": [
+      165,
+      205,
+      206,
+      239
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.462,
+     "box": [
+      203,
+      168,
+      253,
+      214
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.215,
+     "box": [
+      182,
+      312,
+      269,
+      432
+     ]
+    }
+   ]
+  },
+  "c0107": {
+   "any": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "glass_bottle",
+     "probability": 0.523,
+     "box": [
+      294,
+      259,
+      405,
+      471
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.431,
+     "box": [
+      562,
+      609,
+      641,
+      768
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.721,
+     "box": [
+      483,
+      589,
+      540,
+      760
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.757,
+     "box": [
+      321,
+      502,
+      456,
+      571
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.253,
+     "box": [
+      426,
+      559,
+      486,
+      761
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.412,
+     "box": [
+      210,
+      527,
+      296,
+      726
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.217,
+     "box": [
+      732,
+      325,
+      853,
+      440
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.768,
+     "box": [
+      351,
+      630,
+      438,
+      766
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.27,
+     "box": [
+      566,
+      266,
+      708,
+      341
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.21,
+     "box": [
+      262,
+      572,
+      411,
+      728
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.296,
+     "box": [
+      234,
+      462,
+      331,
+      645
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.564,
+     "box": [
+      538,
+      591,
+      583,
+      742
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.859,
+     "box": [
+      680,
+      406,
+      780,
+      465
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.792,
+     "box": [
+      513,
+      397,
+      707,
+      463
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.839,
+     "box": [
+      491,
+      397,
+      624,
+      453
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.214,
+     "box": [
+      548,
+      498,
+      653,
+      554
+     ]
+    }
+   ]
+  },
+  "c0108": {
+   "any": [
+    "cardboard",
+    "electronics",
+    "foam",
+    "metal_can",
+    "plastic_bottle",
+    "textile"
+   ],
+   "auto": [
+    "electronics",
+    "foam",
+    "metal_can",
+    "plastic_bottle",
+    "textile"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.992,
+     "box": [
+      720,
+      212,
+      789,
+      349
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.914,
+     "box": [
+      466,
+      340,
+      538,
+      456
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.979,
+     "box": [
+      493,
+      397,
+      553,
+      465
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.433,
+     "box": [
+      440,
+      144,
+      493,
+      238
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.843,
+     "box": [
+      519,
+      390,
+      591,
+      469
+     ]
+    },
+    {
+     "item": "electronics",
+     "probability": 0.242,
+     "box": [
+      564,
+      281,
+      672,
+      396
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.245,
+     "box": [
+      485,
+      164,
+      533,
+      204
+     ]
+    },
+    {
+     "item": "electronics",
+     "probability": 0.949,
+     "box": [
+      636,
+      201,
+      734,
+      279
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.565,
+     "box": [
+      494,
+      347,
+      540,
+      407
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.482,
+     "box": [
+      387,
+      113,
+      444,
+      254
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.973,
+     "box": [
+      442,
+      339,
+      504,
+      440
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.884,
+     "box": [
+      442,
+      333,
+      499,
+      385
+     ]
+    },
+    {
+     "item": "textile",
+     "probability": 0.577,
+     "box": [
+      282,
+      117,
+      308,
+      134
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.3,
+     "box": [
+      511,
+      262,
+      867,
+      566
+     ]
+    },
+    {
+     "item": "electronics",
+     "probability": 0.649,
+     "box": [
+      580,
+      232,
+      669,
+      294
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.791,
+     "box": [
+      578,
+      402,
+      751,
+      484
+     ]
+    },
+    {
+     "item": "textile",
+     "probability": 0.431,
+     "box": [
+      271,
+      183,
+      309,
+      201
+     ]
+    },
+    {
+     "item": "textile",
+     "probability": 0.966,
+     "box": [
+      227,
+      225,
+      274,
+      251
+     ]
+    },
+    {
+     "item": "textile",
+     "probability": 0.533,
+     "box": [
+      273,
+      169,
+      309,
+      192
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.486,
+     "box": [
+      442,
+      182,
+      469,
+      232
+     ]
+    }
+   ]
+  },
+  "c0153": {
+   "any": [
+    "cardboard",
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "cardboard",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.387,
+     "box": [
+      0,
+      552,
+      76,
+      598
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.25,
+     "box": [
+      15,
+      147,
+      241,
+      447
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.605,
+     "box": [
+      717,
+      431,
+      778,
+      485
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.227,
+     "box": [
+      10,
+      628,
+      161,
+      681
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.66,
+     "box": [
+      394,
+      468,
+      441,
+      502
+     ]
+    }
+   ]
+  },
+  "c0154": {
+   "any": [
+    "cardboard",
+    "food_waste",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "cardboard",
+    "food_waste"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.566,
+     "box": [
+      27,
+      446,
+      129,
+      501
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.299,
+     "box": [
+      0,
+      545,
+      64,
+      584
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.325,
+     "box": [
+      408,
+      464,
+      482,
+      516
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.584,
+     "box": [
+      380,
+      387,
+      473,
+      478
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.849,
+     "box": [
+      123,
+      429,
+      182,
+      472
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.24,
+     "box": [
+      889,
+      639,
+      1023,
+      681
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.408,
+     "box": [
+      409,
+      325,
+      518,
+      449
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.548,
+     "box": [
+      243,
+      657,
+      281,
+      681
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.277,
+     "box": [
+      218,
+      497,
+      309,
+      553
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.688,
+     "box": [
+      37,
+      508,
+      98,
+      531
+     ]
+    }
+   ]
+  },
+  "c0155": {
+   "any": [
+    "cardboard",
+    "metal_can",
+    "plastic_bag"
+   ],
+   "auto": [
+    "cardboard",
+    "metal_can",
+    "plastic_bag"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.868,
+     "box": [
+      472,
+      300,
+      738,
+      546
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.885,
+     "box": [
+      530,
+      451,
+      762,
+      604
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.503,
+     "box": [
+      170,
+      580,
+      224,
+      679
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.548,
+     "box": [
+      374,
+      445,
+      474,
+      527
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.787,
+     "box": [
+      444,
+      447,
+      482,
+      488
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.217,
+     "box": [
+      721,
+      212,
+      771,
+      255
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.373,
+     "box": [
+      206,
+      0,
+      418,
+      97
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.291,
+     "box": [
+      339,
+      291,
+      652,
+      525
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.214,
+     "box": [
+      974,
+      566,
+      1020,
+      681
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.644,
+     "box": [
+      0,
+      100,
+      52,
+      154
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.448,
+     "box": [
+      456,
+      156,
+      548,
+      245
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.668,
+     "box": [
+      348,
+      44,
+      481,
+      160
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.597,
+     "box": [
+      736,
+      522,
+      833,
+      664
+     ]
+    }
+   ]
+  },
+  "c0200": {
+   "any": [
+    "plastic_bottle",
+    "plastic_film"
+   ],
+   "auto": [
+    "plastic_bottle",
+    "plastic_film"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.824,
+     "box": [
+      254,
+      137,
+      606,
+      580
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.686,
+     "box": [
+      680,
+      10,
+      966,
+      430
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.968,
+     "box": [
+      192,
+      3,
+      554,
+      239
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.943,
+     "box": [
+      519,
+      69,
+      844,
+      563
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.694,
+     "box": [
+      294,
+      477,
+      585,
+      617
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.343,
+     "box": [
+      274,
+      485,
+      450,
+      610
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.659,
+     "box": [
+      400,
+      445,
+      577,
+      544
+     ]
+    }
+   ]
+  },
+  "c0243": {
+   "any": [],
+   "auto": [],
+   "detections": []
+  },
+  "c0295": {
+   "any": [
+    "foil",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "auto": [
+    "foil",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "detections": [
+    {
+     "item": "foil",
+     "probability": 0.798,
+     "box": [
+      456,
+      198,
+      675,
+      428
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.245,
+     "box": [
+      41,
+      564,
+      309,
+      747
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.816,
+     "box": [
+      409,
+      546,
+      484,
+      637
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.755,
+     "box": [
+      286,
+      536,
+      474,
+      687
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.206,
+     "box": [
+      608,
+      158,
+      826,
+      485
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.443,
+     "box": [
+      494,
+      616,
+      601,
+      695
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.242,
+     "box": [
+      829,
+      478,
+      900,
+      542
+     ]
+    },
+    {
+     "item": "foil",
+     "probability": 0.933,
+     "box": [
+      508,
+      235,
+      634,
+      404
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.543,
+     "box": [
+      506,
+      336,
+      652,
+      497
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.523,
+     "box": [
+      234,
+      572,
+      318,
+      711
+     ]
+    }
+   ]
+  },
+  "c0298": {
+   "any": [
+    "food_waste",
+    "metal_can",
+    "plastic_bag"
+   ],
+   "auto": [
+    "food_waste"
+   ],
+   "detections": [
+    {
+     "item": "food_waste",
+     "probability": 0.762,
+     "box": [
+      123,
+      252,
+      300,
+      375
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.229,
+     "box": [
+      846,
+      300,
+      961,
+      510
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.301,
+     "box": [
+      807,
+      64,
+      847,
+      104
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.795,
+     "box": [
+      179,
+      211,
+      660,
+      479
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.627,
+     "box": [
+      544,
+      307,
+      764,
+      466
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.348,
+     "box": [
+      2,
+      57,
+      88,
+      107
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.74,
+     "box": [
+      438,
+      412,
+      519,
+      472
+     ]
+    }
+   ]
+  },
+  "c0306": {
+   "any": [
+    "carton",
+    "foam",
+    "food_waste",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "food_waste",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "foam",
+     "probability": 0.235,
+     "box": [
+      132,
+      647,
+      509,
+      765
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.628,
+     "box": [
+      731,
+      422,
+      868,
+      533
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.984,
+     "box": [
+      184,
+      302,
+      344,
+      429
+     ]
+    },
+    {
+     "item": "carton",
+     "probability": 0.294,
+     "box": [
+      422,
+      203,
+      507,
+      342
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.312,
+     "box": [
+      688,
+      318,
+      837,
+      459
+     ]
+    },
+    {
+     "item": "food_waste",
+     "probability": 0.775,
+     "box": [
+      381,
+      354,
+      462,
+      431
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.233,
+     "box": [
+      746,
+      596,
+      879,
+      679
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.308,
+     "box": [
+      508,
+      240,
+      663,
+      385
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.284,
+     "box": [
+      673,
+      343,
+      732,
+      463
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.921,
+     "box": [
+      596,
+      397,
+      668,
+      493
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.29,
+     "box": [
+      814,
+      507,
+      912,
+      590
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.282,
+     "box": [
+      444,
+      205,
+      501,
+      253
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.699,
+     "box": [
+      493,
+      643,
+      585,
+      754
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.297,
+     "box": [
+      401,
+      561,
+      521,
+      659
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.59,
+     "box": [
+      360,
+      336,
+      421,
+      405
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.435,
+     "box": [
+      540,
+      531,
+      667,
+      727
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.22,
+     "box": [
+      481,
+      286,
+      576,
+      420
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.446,
+     "box": [
+      765,
+      495,
+      820,
+      591
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.349,
+     "box": [
+      489,
+      546,
+      571,
+      641
+     ]
+    }
+   ]
+  },
+  "c0411": {
+   "any": [
+    "cardboard",
+    "glassware",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "glassware",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.84,
+     "box": [
+      802,
+      651,
+      857,
+      715
+     ]
+    },
+    {
+     "item": "glassware",
+     "probability": 0.893,
+     "box": [
+      103,
+      486,
+      221,
+      518
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.465,
+     "box": [
+      842,
+      675,
+      877,
+      712
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.443,
+     "box": [
+      796,
+      508,
+      971,
+      608
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.953,
+     "box": [
+      507,
+      606,
+      570,
+      682
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.365,
+     "box": [
+      622,
+      555,
+      694,
+      587
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.24,
+     "box": [
+      691,
+      679,
+      737,
+      725
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.237,
+     "box": [
+      342,
+      479,
+      386,
+      498
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.851,
+     "box": [
+      827,
+      660,
+      877,
+      716
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.749,
+     "box": [
+      817,
+      641,
+      876,
+      682
+     ]
+    }
+   ]
+  },
+  "c0443": {
+   "any": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.896,
+     "box": [
+      307,
+      451,
+      390,
+      510
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.72,
+     "box": [
+      261,
+      483,
+      308,
+      511
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.264,
+     "box": [
+      402,
+      589,
+      489,
+      667
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.235,
+     "box": [
+      242,
+      499,
+      306,
+      541
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.425,
+     "box": [
+      361,
+      524,
+      433,
+      567
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.929,
+     "box": [
+      346,
+      468,
+      388,
+      513
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.228,
+     "box": [
+      351,
+      620,
+      431,
+      674
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.823,
+     "box": [
+      300,
+      491,
+      369,
+      538
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.674,
+     "box": [
+      186,
+      535,
+      218,
+      561
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.807,
+     "box": [
+      296,
+      520,
+      389,
+      617
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.241,
+     "box": [
+      162,
+      516,
+      264,
+      571
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.513,
+     "box": [
+      306,
+      618,
+      353,
+      651
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.809,
+     "box": [
+      308,
+      461,
+      356,
+      497
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.324,
+     "box": [
+      434,
+      513,
+      506,
+      621
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.919,
+     "box": [
+      337,
+      562,
+      396,
+      626
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.271,
+     "box": [
+      248,
+      514,
+      413,
+      567
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.365,
+     "box": [
+      302,
+      596,
+      359,
+      674
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.404,
+     "box": [
+      296,
+      488,
+      340,
+      523
+     ]
+    }
+   ]
+  },
+  "c0451": {
+   "any": [
+    "cardboard",
+    "foam",
+    "metal_can",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "auto": [
+    "cardboard",
+    "foam",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.279,
+     "box": [
+      694,
+      253,
+      788,
+      362
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.618,
+     "box": [
+      389,
+      262,
+      522,
+      487
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.304,
+     "box": [
+      131,
+      107,
+      348,
+      286
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.631,
+     "box": [
+      749,
+      208,
+      842,
+      258
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.885,
+     "box": [
+      120,
+      140,
+      205,
+      243
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.281,
+     "box": [
+      658,
+      209,
+      833,
+      261
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.298,
+     "box": [
+      244,
+      266,
+      281,
+      305
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.282,
+     "box": [
+      680,
+      323,
+      821,
+      523
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.672,
+     "box": [
+      211,
+      274,
+      249,
+      309
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.515,
+     "box": [
+      268,
+      112,
+      338,
+      269
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.885,
+     "box": [
+      489,
+      232,
+      741,
+      490
+     ]
+    }
+   ]
+  },
+  "c0452": {
+   "any": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container",
+    "tissue"
+   ],
+   "auto": [
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.219,
+     "box": [
+      371,
+      2,
+      504,
+      311
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.622,
+     "box": [
+      228,
+      79,
+      371,
+      389
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.232,
+     "box": [
+      439,
+      193,
+      502,
+      373
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.566,
+     "box": [
+      260,
+      365,
+      559,
+      445
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.213,
+     "box": [
+      253,
+      75,
+      319,
+      118
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.337,
+     "box": [
+      371,
+      155,
+      498,
+      316
+     ]
+    },
+    {
+     "item": "tissue",
+     "probability": 0.232,
+     "box": [
+      130,
+      0,
+      204,
+      103
+     ]
+    }
+   ]
+  },
+  "c0453": {
+   "any": [
+    "plastic_bag"
+   ],
+   "auto": [
+    "plastic_bag"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.972,
+     "box": [
+      21,
+      19,
+      112,
+      84
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.791,
+     "box": [
+      366,
+      257,
+      418,
+      353
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.915,
+     "box": [
+      252,
+      233,
+      366,
+      348
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.915,
+     "box": [
+      301,
+      316,
+      414,
+      375
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.884,
+     "box": [
+      417,
+      249,
+      478,
+      343
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.633,
+     "box": [
+      21,
+      133,
+      97,
+      231
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.477,
+     "box": [
+      313,
+      46,
+      362,
+      77
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.449,
+     "box": [
+      438,
+      177,
+      497,
+      252
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.93,
+     "box": [
+      188,
+      259,
+      257,
+      336
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.557,
+     "box": [
+      374,
+      47,
+      412,
+      102
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.45,
+     "box": [
+      0,
+      142,
+      56,
+      225
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.858,
+     "box": [
+      117,
+      249,
+      200,
+      322
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.304,
+     "box": [
+      171,
+      26,
+      372,
+      83
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.673,
+     "box": [
+      458,
+      291,
+      500,
+      375
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.718,
+     "box": [
+      97,
+      145,
+      180,
+      225
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.765,
+     "box": [
+      425,
+      253,
+      500,
+      369
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.817,
+     "box": [
+      124,
+      91,
+      177,
+      157
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.54,
+     "box": [
+      238,
+      165,
+      293,
+      216
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.632,
+     "box": [
+      279,
+      182,
+      359,
+      231
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.6,
+     "box": [
+      114,
+      203,
+      182,
+      261
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.45,
+     "box": [
+      208,
+      130,
+      285,
+      184
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.853,
+     "box": [
+      163,
+      175,
+      223,
+      242
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.472,
+     "box": [
+      7,
+      70,
+      60,
+      88
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.493,
+     "box": [
+      237,
+      30,
+      288,
+      77
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.75,
+     "box": [
+      71,
+      241,
+      124,
+      317
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.446,
+     "box": [
+      34,
+      108,
+      83,
+      152
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.631,
+     "box": [
+      293,
+      113,
+      371,
+      188
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.979,
+     "box": [
+      63,
+      49,
+      117,
+      88
+     ]
+    }
+   ]
+  },
+  "c0463": {
+   "any": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.971,
+     "box": [
+      173,
+      295,
+      227,
+      358
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.855,
+     "box": [
+      659,
+      194,
+      959,
+      549
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.481,
+     "box": [
+      198,
+      173,
+      265,
+      309
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.854,
+     "box": [
+      82,
+      345,
+      164,
+      420
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.836,
+     "box": [
+      172,
+      294,
+      221,
+      322
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.355,
+     "box": [
+      291,
+      373,
+      336,
+      424
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.663,
+     "box": [
+      213,
+      287,
+      279,
+      337
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.962,
+     "box": [
+      413,
+      255,
+      506,
+      335
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.319,
+     "box": [
+      213,
+      374,
+      302,
+      423
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.848,
+     "box": [
+      321,
+      368,
+      386,
+      409
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.52,
+     "box": [
+      277,
+      343,
+      326,
+      372
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.865,
+     "box": [
+      272,
+      273,
+      368,
+      320
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.4,
+     "box": [
+      147,
+      354,
+      195,
+      389
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.217,
+     "box": [
+      404,
+      251,
+      531,
+      411
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.696,
+     "box": [
+      258,
+      238,
+      329,
+      281
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.316,
+     "box": [
+      250,
+      284,
+      285,
+      328
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.594,
+     "box": [
+      207,
+      371,
+      391,
+      426
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.378,
+     "box": [
+      220,
+      314,
+      269,
+      342
+     ]
+    }
+   ]
+  },
+  "c0466": {
+   "any": [
+    "plastic_bag"
+   ],
+   "auto": [
+    "plastic_bag"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.546,
+     "box": [
+      0,
+      330,
+      189,
+      514
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.558,
+     "box": [
+      0,
+      345,
+      502,
+      625
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.495,
+     "box": [
+      6,
+      497,
+      524,
+      691
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.337,
+     "box": [
+      67,
+      503,
+      328,
+      610
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.358,
+     "box": [
+      406,
+      464,
+      585,
+      591
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.24,
+     "box": [
+      418,
+      493,
+      624,
+      678
+     ]
+    }
+   ]
+  },
+  "c0492": {
+   "any": [
+    "cardboard",
+    "foam",
+    "pizza_box",
+    "plastic_bag"
+   ],
+   "auto": [
+    "cardboard",
+    "plastic_bag"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.52,
+     "box": [
+      254,
+      252,
+      335,
+      317
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.686,
+     "box": [
+      343,
+      172,
+      382,
+      228
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.285,
+     "box": [
+      112,
+      290,
+      168,
+      312
+     ]
+    },
+    {
+     "item": "pizza_box",
+     "probability": 0.201,
+     "box": [
+      6,
+      235,
+      32,
+      248
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.292,
+     "box": [
+      221,
+      166,
+      273,
+      225
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.209,
+     "box": [
+      255,
+      214,
+      294,
+      283
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.777,
+     "box": [
+      359,
+      220,
+      391,
+      255
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.85,
+     "box": [
+      185,
+      242,
+      229,
+      305
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.529,
+     "box": [
+      151,
+      134,
+      224,
+      195
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.2,
+     "box": [
+      215,
+      303,
+      259,
+      323
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.206,
+     "box": [
+      152,
+      181,
+      213,
+      238
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.324,
+     "box": [
+      216,
+      131,
+      281,
+      172
+     ]
+    }
+   ]
+  },
+  "c0493": {
+   "any": [
+    "foam",
+    "plastic_film"
+   ],
+   "auto": [
+    "foam"
+   ],
+   "detections": [
+    {
+     "item": "foam",
+     "probability": 0.755,
+     "box": [
+      343,
+      6,
+      865,
+      281
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.95,
+     "box": [
+      350,
+      4,
+      720,
+      187
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.379,
+     "box": [
+      284,
+      334,
+      431,
+      505
+     ]
+    }
+   ]
+  },
+  "c0495": {
+   "any": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.801,
+     "box": [
+      673,
+      351,
+      750,
+      487
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.956,
+     "box": [
+      519,
+      647,
+      585,
+      719
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.357,
+     "box": [
+      712,
+      564,
+      787,
+      606
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.579,
+     "box": [
+      594,
+      125,
+      642,
+      172
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.829,
+     "box": [
+      654,
+      515,
+      716,
+      612
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.304,
+     "box": [
+      298,
+      298,
+      370,
+      369
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.886,
+     "box": [
+      490,
+      637,
+      559,
+      694
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.247,
+     "box": [
+      0,
+      731,
+      86,
+      771
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.221,
+     "box": [
+      649,
+      268,
+      707,
+      315
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.418,
+     "box": [
+      798,
+      287,
+      983,
+      437
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.342,
+     "box": [
+      759,
+      510,
+      795,
+      535
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.275,
+     "box": [
+      474,
+      626,
+      523,
+      670
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.495,
+     "box": [
+      457,
+      654,
+      504,
+      731
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.326,
+     "box": [
+      386,
+      364,
+      431,
+      411
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.925,
+     "box": [
+      391,
+      590,
+      457,
+      675
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.231,
+     "box": [
+      357,
+      45,
+      487,
+      228
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.448,
+     "box": [
+      591,
+      676,
+      652,
+      734
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.265,
+     "box": [
+      406,
+      535,
+      464,
+      592
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.577,
+     "box": [
+      387,
+      137,
+      480,
+      228
+     ]
+    }
+   ]
+  },
+  "c0509": {
+   "any": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.935,
+     "box": [
+      236,
+      416,
+      373,
+      520
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.968,
+     "box": [
+      132,
+      350,
+      237,
+      479
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.538,
+     "box": [
+      466,
+      178,
+      876,
+      607
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.431,
+     "box": [
+      133,
+      349,
+      173,
+      386
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.702,
+     "box": [
+      282,
+      7,
+      596,
+      303
+     ]
+    }
+   ]
+  },
+  "c0520": {
+   "any": [
+    "cardboard",
+    "glass_bottle",
+    "plastic_bottle",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "auto": [
+    "cardboard",
+    "glass_bottle",
+    "plastic_bottle",
+    "plastic_container",
+    "plastic_film"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.391,
+     "box": [
+      13,
+      415,
+      701,
+      890
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.866,
+     "box": [
+      223,
+      323,
+      405,
+      436
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.629,
+     "box": [
+      47,
+      193,
+      211,
+      433
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.248,
+     "box": [
+      201,
+      160,
+      352,
+      425
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.616,
+     "box": [
+      394,
+      261,
+      633,
+      426
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.82,
+     "box": [
+      0,
+      638,
+      664,
+      958
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.626,
+     "box": [
+      520,
+      262,
+      608,
+      321
+     ]
+    },
+    {
+     "item": "plastic_film",
+     "probability": 0.757,
+     "box": [
+      46,
+      434,
+      220,
+      484
+     ]
+    }
+   ]
+  },
+  "c0527": {
+   "any": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "glass_bottle",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.986,
+     "box": [
+      193,
+      205,
+      274,
+      298
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.257,
+     "box": [
+      178,
+      262,
+      279,
+      351
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.995,
+     "box": [
+      0,
+      315,
+      75,
+      392
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.966,
+     "box": [
+      51,
+      357,
+      122,
+      420
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.649,
+     "box": [
+      40,
+      417,
+      147,
+      477
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.973,
+     "box": [
+      591,
+      2,
+      696,
+      104
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.531,
+     "box": [
+      472,
+      136,
+      670,
+      538
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.618,
+     "box": [
+      111,
+      321,
+      218,
+      412
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.955,
+     "box": [
+      123,
+      255,
+      181,
+      319
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.793,
+     "box": [
+      63,
+      250,
+      176,
+      328
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.979,
+     "box": [
+      0,
+      340,
+      122,
+      426
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.572,
+     "box": [
+      116,
+      321,
+      180,
+      354
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.852,
+     "box": [
+      408,
+      104,
+      613,
+      504
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.726,
+     "box": [
+      332,
+      310,
+      356,
+      358
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.64,
+     "box": [
+      116,
+      374,
+      213,
+      432
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.555,
+     "box": [
+      28,
+      317,
+      81,
+      357
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.707,
+     "box": [
+      352,
+      301,
+      374,
+      354
+     ]
+    }
+   ]
+  },
+  "c0531": {
+   "any": [
+    "cardboard",
+    "carton",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container",
+    "textile"
+   ],
+   "auto": [
+    "cardboard",
+    "carton",
+    "metal_can",
+    "plastic_bottle",
+    "plastic_container",
+    "textile"
+   ],
+   "detections": [
+    {
+     "item": "plastic_container",
+     "probability": 0.233,
+     "box": [
+      753,
+      694,
+      795,
+      741
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.555,
+     "box": [
+      514,
+      663,
+      544,
+      688
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.341,
+     "box": [
+      228,
+      647,
+      269,
+      676
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.438,
+     "box": [
+      489,
+      722,
+      513,
+      752
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.205,
+     "box": [
+      153,
+      708,
+      248,
+      766
+     ]
+    },
+    {
+     "item": "carton",
+     "probability": 0.892,
+     "box": [
+      217,
+      644,
+      280,
+      720
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.388,
+     "box": [
+      125,
+      634,
+      203,
+      693
+     ]
+    },
+    {
+     "item": "textile",
+     "probability": 0.981,
+     "box": [
+      702,
+      238,
+      736,
+      265
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.676,
+     "box": [
+      519,
+      660,
+      552,
+      683
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.759,
+     "box": [
+      419,
+      324,
+      436,
+      360
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.508,
+     "box": [
+      519,
+      664,
+      558,
+      713
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.604,
+     "box": [
+      127,
+      634,
+      190,
+      668
+     ]
+    }
+   ]
+  },
+  "c1001": {
+   "any": [
+    "metal_can",
+    "plastic_bag"
+   ],
+   "auto": [
+    "metal_can"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.906,
+     "box": [
+      674,
+      283,
+      787,
+      455
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.375,
+     "box": [
+      267,
+      184,
+      855,
+      755
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.99,
+     "box": [
+      670,
+      284,
+      740,
+      316
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.988,
+     "box": [
+      668,
+      264,
+      751,
+      334
+     ]
+    }
+   ]
+  },
+  "c1006": {
+   "any": [
+    "cardboard",
+    "foam",
+    "glass_bottle",
+    "metal_can"
+   ],
+   "auto": [
+    "foam",
+    "glass_bottle",
+    "metal_can"
+   ],
+   "detections": [
+    {
+     "item": "foam",
+     "probability": 0.986,
+     "box": [
+      551,
+      108,
+      782,
+      223
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.802,
+     "box": [
+      543,
+      293,
+      746,
+      539
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.711,
+     "box": [
+      732,
+      198,
+      971,
+      434
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.445,
+     "box": [
+      59,
+      526,
+      234,
+      750
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.848,
+     "box": [
+      202,
+      475,
+      419,
+      721
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.817,
+     "box": [
+      75,
+      463,
+      320,
+      748
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.266,
+     "box": [
+      123,
+      441,
+      174,
+      476
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.978,
+     "box": [
+      685,
+      112,
+      773,
+      213
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.869,
+     "box": [
+      643,
+      308,
+      848,
+      507
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.211,
+     "box": [
+      22,
+      379,
+      158,
+      480
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.6,
+     "box": [
+      15,
+      364,
+      193,
+      556
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.276,
+     "box": [
+      523,
+      462,
+      669,
+      635
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.61,
+     "box": [
+      104,
+      397,
+      168,
+      463
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.735,
+     "box": [
+      110,
+      393,
+      192,
+      490
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.65,
+     "box": [
+      361,
+      336,
+      522,
+      501
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.996,
+     "box": [
+      557,
+      106,
+      680,
+      198
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.717,
+     "box": [
+      559,
+      432,
+      736,
+      662
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.884,
+     "box": [
+      677,
+      230,
+      862,
+      443
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.704,
+     "box": [
+      433,
+      314,
+      591,
+      477
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.933,
+     "box": [
+      23,
+      390,
+      203,
+      705
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.254,
+     "box": [
+      66,
+      283,
+      164,
+      379
+     ]
+    },
+    {
+     "item": "foam",
+     "probability": 0.986,
+     "box": [
+      648,
+      138,
+      708,
+      200
+     ]
+    }
+   ]
+  },
+  "c1053": {
+   "any": [
+    "metal_can",
+    "plastic_container"
+   ],
+   "auto": [
+    "metal_can",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "plastic_container",
+     "probability": 0.601,
+     "box": [
+      791,
+      1,
+      826,
+      49
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.652,
+     "box": [
+      818,
+      254,
+      864,
+      290
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.725,
+     "box": [
+      811,
+      303,
+      870,
+      343
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.389,
+     "box": [
+      867,
+      261,
+      912,
+      299
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.435,
+     "box": [
+      826,
+      340,
+      866,
+      373
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.906,
+     "box": [
+      885,
+      228,
+      933,
+      259
+     ]
+    }
+   ]
+  },
+  "c1055": {
+   "any": [
+    "cardboard",
+    "glass_bottle",
+    "metal_can"
+   ],
+   "auto": [
+    "cardboard",
+    "glass_bottle",
+    "metal_can"
+   ],
+   "detections": [
+    {
+     "item": "metal_can",
+     "probability": 0.986,
+     "box": [
+      565,
+      625,
+      638,
+      699
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.512,
+     "box": [
+      546,
+      672,
+      590,
+      698
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.445,
+     "box": [
+      569,
+      537,
+      612,
+      609
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.986,
+     "box": [
+      506,
+      641,
+      558,
+      694
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.986,
+     "box": [
+      563,
+      619,
+      606,
+      667
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.867,
+     "box": [
+      359,
+      0,
+      637,
+      141
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.858,
+     "box": [
+      440,
+      0,
+      591,
+      97
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.522,
+     "box": [
+      593,
+      26,
+      660,
+      102
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.903,
+     "box": [
+      461,
+      577,
+      520,
+      663
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.288,
+     "box": [
+      439,
+      658,
+      481,
+      694
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.751,
+     "box": [
+      502,
+      536,
+      678,
+      710
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.809,
+     "box": [
+      231,
+      801,
+      288,
+      903
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.847,
+     "box": [
+      365,
+      5,
+      628,
+      362
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.745,
+     "box": [
+      427,
+      639,
+      479,
+      692
+     ]
+    },
+    {
+     "item": "glass_bottle",
+     "probability": 0.777,
+     "box": [
+      312,
+      758,
+      418,
+      832
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.656,
+     "box": [
+      437,
+      125,
+      592,
+      350
+     ]
+    }
+   ]
+  },
+  "c1059": {
+   "any": [
+    "cardboard",
+    "plastic_bag"
+   ],
+   "auto": [],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.342,
+     "box": [
+      329,
+      627,
+      611,
+      741
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.322,
+     "box": [
+      507,
+      531,
+      597,
+      616
+     ]
+    }
+   ]
+  },
+  "c1082": {
+   "any": [
+    "plastic_bag",
+    "plastic_container"
+   ],
+   "auto": [
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bag",
+     "probability": 0.285,
+     "box": [
+      39,
+      272,
+      296,
+      500
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.713,
+     "box": [
+      54,
+      2,
+      350,
+      224
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.379,
+     "box": [
+      138,
+      410,
+      301,
+      498
+     ]
+    }
+   ]
+  },
+  "c1085": {
+   "any": [
+    "paper_cup"
+   ],
+   "auto": [
+    "paper_cup"
+   ],
+   "detections": [
+    {
+     "item": "paper_cup",
+     "probability": 0.773,
+     "box": [
+      358,
+      394,
+      483,
+      468
+     ]
+    },
+    {
+     "item": "paper_cup",
+     "probability": 0.669,
+     "box": [
+      473,
+      430,
+      603,
+      502
+     ]
+    },
+    {
+     "item": "paper_cup",
+     "probability": 0.609,
+     "box": [
+      364,
+      471,
+      518,
+      532
+     ]
+    },
+    {
+     "item": "paper_cup",
+     "probability": 0.789,
+     "box": [
+      156,
+      394,
+      347,
+      521
+     ]
+    },
+    {
+     "item": "paper_cup",
+     "probability": 0.723,
+     "box": [
+      361,
+      404,
+      506,
+      531
+     ]
+    }
+   ]
+  },
+  "c1086": {
+   "any": [
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "plastic_bottle"
+   ],
+   "detections": [
+    {
+     "item": "plastic_bottle",
+     "probability": 0.937,
+     "box": [
+      11,
+      473,
+      302,
+      768
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.885,
+     "box": [
+      776,
+      525,
+      996,
+      763
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.977,
+     "box": [
+      382,
+      622,
+      606,
+      768
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.408,
+     "box": [
+      5,
+      374,
+      178,
+      527
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.943,
+     "box": [
+      335,
+      423,
+      508,
+      641
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.825,
+     "box": [
+      883,
+      0,
+      1021,
+      406
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.966,
+     "box": [
+      192,
+      420,
+      371,
+      521
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.838,
+     "box": [
+      446,
+      207,
+      676,
+      490
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.853,
+     "box": [
+      521,
+      499,
+      699,
+      661
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.421,
+     "box": [
+      0,
+      63,
+      163,
+      232
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.95,
+     "box": [
+      0,
+      6,
+      349,
+      226
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.813,
+     "box": [
+      705,
+      406,
+      900,
+      613
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.933,
+     "box": [
+      465,
+      404,
+      997,
+      768
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.924,
+     "box": [
+      96,
+      3,
+      375,
+      68
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.448,
+     "box": [
+      716,
+      177,
+      871,
+      303
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.898,
+     "box": [
+      912,
+      407,
+      1022,
+      756
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.235,
+     "box": [
+      117,
+      676,
+      261,
+      763
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.931,
+     "box": [
+      192,
+      304,
+      381,
+      457
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.874,
+     "box": [
+      288,
+      159,
+      569,
+      448
+     ]
+    }
+   ]
+  },
+  "c1097": {
+   "any": [
+    "cardboard",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "auto": [
+    "cardboard",
+    "metal_can",
+    "plastic_bag",
+    "plastic_bottle",
+    "plastic_container"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.927,
+     "box": [
+      375,
+      683,
+      473,
+      850
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.955,
+     "box": [
+      329,
+      953,
+      427,
+      1024
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.249,
+     "box": [
+      67,
+      281,
+      123,
+      330
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.408,
+     "box": [
+      185,
+      308,
+      270,
+      377
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.878,
+     "box": [
+      0,
+      552,
+      161,
+      791
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.94,
+     "box": [
+      136,
+      307,
+      193,
+      360
+     ]
+    },
+    {
+     "item": "plastic_container",
+     "probability": 0.405,
+     "box": [
+      259,
+      377,
+      307,
+      434
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.823,
+     "box": [
+      346,
+      224,
+      496,
+      385
+     ]
+    },
+    {
+     "item": "plastic_bag",
+     "probability": 0.364,
+     "box": [
+      38,
+      158,
+      479,
+      456
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.278,
+     "box": [
+      97,
+      516,
+      128,
+      554
+     ]
+    },
+    {
+     "item": "cardboard",
+     "probability": 0.291,
+     "box": [
+      223,
+      1002,
+      305,
+      1023
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.28,
+     "box": [
+      140,
+      344,
+      204,
+      368
+     ]
+    },
+    {
+     "item": "plastic_bottle",
+     "probability": 0.363,
+     "box": [
+      146,
+      346,
+      230,
+      385
+     ]
+    }
+   ]
+  },
+  "c1098": {
+   "any": [
+    "cardboard",
+    "metal_can"
+   ],
+   "auto": [
+    "cardboard",
+    "metal_can"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.915,
+     "box": [
+      597,
+      505,
+      769,
+      708
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.502,
+     "box": [
+      860,
+      269,
+      887,
+      300
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.221,
+     "box": [
+      729,
+      356,
+      757,
+      392
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.293,
+     "box": [
+      706,
+      356,
+      732,
+      383
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.434,
+     "box": [
+      779,
+      443,
+      818,
+      474
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.786,
+     "box": [
+      817,
+      239,
+      846,
+      265
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.935,
+     "box": [
+      761,
+      339,
+      789,
+      366
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.697,
+     "box": [
+      729,
+      472,
+      769,
+      505
+     ]
+    },
+    {
+     "item": "metal_can",
+     "probability": 0.783,
+     "box": [
+      775,
+      471,
+      812,
+      492
+     ]
+    }
+   ]
+  },
+  "c1118": {
+   "any": [
+    "cardboard"
+   ],
+   "auto": [
+    "cardboard"
+   ],
+   "detections": [
+    {
+     "item": "cardboard",
+     "probability": 0.664,
+     "box": [
+      427,
+      529,
+      627,
+      651
+     ]
+    }
+   ]
+  }
+ },
+ "seconds_per_image_median": 2.069
+}

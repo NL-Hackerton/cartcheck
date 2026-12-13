@@ -1,0 +1,173 @@
+{
+ "note": "Cart numbers use the models exactly as the app runs them in the browser (4-bit weights on WebGPU), driven through bench.html.",
+ "taco": {
+  "imagesTest": 750,
+  "rows": [
+   {
+    "item": "plastic_film",
+    "label": "Plastic film / wrapper",
+    "gt": 347,
+    "apDetector": 0.05,
+    "apTwoStage": 0.056
+   },
+   {
+    "item": "plastic_bottle",
+    "label": "Plastic bottle / jug",
+    "gt": 165,
+    "apDetector": 0.396,
+    "apTwoStage": 0.493
+   },
+   {
+    "item": "plastic_container",
+    "label": "Rigid plastic container / cup",
+    "gt": 117,
+    "apDetector": 0.127,
+    "apTwoStage": 0.163
+   },
+   {
+    "item": "metal_can",
+    "label": "Metal can",
+    "gt": 117,
+    "apDetector": 0.518,
+    "apTwoStage": 0.504
+   },
+   {
+    "item": "cardboard",
+    "label": "Cardboard / paperboard box",
+    "gt": 104,
+    "apDetector": 0.31,
+    "apTwoStage": 0.167
+   },
+   {
+    "item": "paper",
+    "label": "Paper / newspaper / mail",
+    "gt": 74,
+    "apDetector": 0.022,
+    "apTwoStage": 0.03
+   },
+   {
+    "item": "foam",
+    "label": "Foam / Styrofoam",
+    "gt": 73,
+    "apDetector": 0.096,
+    "apTwoStage": 0.134
+   },
+   {
+    "item": "glass_bottle",
+    "label": "Glass bottle / jar",
+    "gt": 60,
+    "apDetector": 0.105,
+    "apTwoStage": 0.154
+   },
+   {
+    "item": "plastic_bag",
+    "label": "Plastic bag",
+    "gt": 40,
+    "apDetector": 0.161,
+    "apTwoStage": 0.308
+   },
+   {
+    "item": "paper_cup",
+    "label": "Paper cup",
+    "gt": 39,
+    "apDetector": 0.302,
+    "apTwoStage": 0.291
+   },
+   {
+    "item": "foil",
+    "label": "Aluminum foil / tray",
+    "gt": 37,
+    "apDetector": 0.089,
+    "apTwoStage": 0.089
+   },
+   {
+    "item": "carton",
+    "label": "Beverage carton",
+    "gt": 25,
+    "apDetector": 0.045,
+    "apTwoStage": 0.167
+   },
+   {
+    "item": "tissue",
+    "label": "Napkin / tissue / paper towel",
+    "gt": 18,
+    "apDetector": 0.059,
+    "apTwoStage": 0.03
+   },
+   {
+    "item": "tangler",
+    "label": "Hose / cable / rope",
+    "gt": 11,
+    "apDetector": 0.069,
+    "apTwoStage": 0.061
+   },
+   {
+    "item": "textile",
+    "label": "Clothing / fabric",
+    "gt": 5,
+    "apDetector": 0.12,
+    "apTwoStage": 0.406
+   }
+  ],
+  "note": "Litter photos, not carts. Candidates come from the browser detector (top 20 per photo); stage 2 here is the PyTorch SigLIP 2 reference."
+ },
+ "cart": {
+  "photos": 41,
+  "reviewShare": 0.268,
+  "cv": {
+   "precision": 0.736,
+   "recall": 0.599,
+   "aucDetector": 0.586,
+   "aucTwoStage": 0.736
+  },
+  "cities": [
+   {
+    "city": "New York City",
+    "photos": 41,
+    "contaminated": 25,
+    "autoFlagRecall": 0.72,
+    "autoFlagPrecision": 0.783,
+    "anyFlagRecall": 0.88,
+    "cleanPassed": 11,
+    "cleanTotal": 16,
+    "reviewShare": 0.268
+   },
+   {
+    "city": "Seattle",
+    "photos": 41,
+    "contaminated": 25,
+    "autoFlagRecall": 0.64,
+    "autoFlagPrecision": 0.727,
+    "anyFlagRecall": 0.8,
+    "cleanPassed": 10,
+    "cleanTotal": 16,
+    "reviewShare": 0.268
+   },
+   {
+    "city": "San Francisco",
+    "photos": 41,
+    "contaminated": 26,
+    "autoFlagRecall": 0.692,
+    "autoFlagPrecision": 0.783,
+    "anyFlagRecall": 0.846,
+    "cleanPassed": 10,
+    "cleanTotal": 15,
+    "reviewShare": 0.268
+   }
+  ]
+ },
+ "latency": [
+  {
+   "device": "Laptop, Apple M5 Pro, Chromium 158 (41 cart photos, both stages)",
+   "backend": "WebGPU: detector 4-bit/fp16, verifier 4-bit",
+   "firstLoadMB": 191,
+   "seconds": 2.07
+  },
+  {
+   "device": "Same laptop, CPU only, other heavy jobs running (4 photos, detector stage only)",
+   "backend": "WASM, 8-bit detector, single thread",
+   "firstLoadMB": 226,
+   "seconds": 73.0
+  }
+ ]
+}

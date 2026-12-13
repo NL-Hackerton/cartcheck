@@ -1,0 +1,318 @@
+{
+ "plastic_bag": {
+  "dev_gt": 52,
+  "history": [
+   {
+    "queries": [
+     "a plastic bag",
+     "a plastic shopping bag",
+     "a trash bag"
+    ],
+    "ap50": 0.3346805320719961
+   },
+   {
+    "dropped": "a plastic bag",
+    "queries": [
+     "a plastic shopping bag",
+     "a trash bag"
+    ],
+    "ap50": 0.34989149534006325
+   }
+  ]
+ },
+ "plastic_film": {
+  "dev_gt": 406,
+  "history": [
+   {
+    "queries": [
+     "a plastic wrapper",
+     "a chip bag",
+     "a candy wrapper",
+     "plastic film"
+    ],
+    "ap50": 0.08554514407902965
+   }
+  ]
+ },
+ "foam": {
+  "dev_gt": 67,
+  "history": [
+   {
+    "queries": [
+     "a styrofoam container",
+     "a styrofoam cup",
+     "a piece of styrofoam"
+    ],
+    "ap50": 0.06679766289055793
+   },
+   {
+    "dropped": "a styrofoam cup",
+    "queries": [
+     "a styrofoam container",
+     "a piece of styrofoam"
+    ],
+    "ap50": 0.07953877882086874
+   }
+  ]
+ },
+ "food_waste": {
+  "dev_gt": 6,
+  "history": [
+   {
+    "queries": [
+     "food scraps",
+     "leftover food",
+     "a banana peel"
+    ],
+    "ap50": 0.0
+   }
+  ]
+ },
+ "pizza_box": {
+  "dev_gt": 2,
+  "history": [
+   {
+    "queries": [
+     "a pizza box"
+    ],
+    "ap50": 0.0
+   }
+  ]
+ },
+ "tissue": {
+  "dev_gt": 24,
+  "history": [
+   {
+    "queries": [
+     "a used paper napkin",
+     "a tissue",
+     "a paper towel"
+    ],
+    "ap50": 0.07980798079807985
+   },
+   {
+    "dropped": "a tissue",
+    "queries": [
+     "a used paper napkin",
+     "a paper towel"
+    ],
+    "ap50": 0.11481820450952665
+   }
+  ]
+ },
+ "textile": {
+  "dev_gt": 2,
+  "history": [
+   {
+    "queries": [
+     "a piece of clothing",
+     "a piece of fabric",
+     "a shoe"
+    ],
+    "ap50": 0.03606789250353605
+   }
+  ]
+ },
+ "tangler": {
+  "dev_gt": 18,
+  "history": [
+   {
+    "queries": [
+     "a garden hose",
+     "an electrical cable",
+     "a rope"
+    ],
+    "ap50": 0.10441785141986909
+   }
+  ]
+ },
+ "battery": {
+  "dev_gt": 0,
+  "history": [
+   {
+    "queries": [
+     "a battery"
+    ],
+    "ap50": NaN
+   }
+  ]
+ },
+ "electronics": {
+  "dev_gt": 0,
+  "history": [
+   {
+    "queries": [
+     "an electronic device",
+     "a mobile phone",
+     "a phone charger"
+    ],
+    "ap50": NaN
+   }
+  ]
+ },
+ "glassware": {
+  "dev_gt": 5,
+  "history": [
+   {
+    "queries": [
+     "a drinking glass",
+     "a ceramic mug",
+     "a broken plate"
+    ],
+    "ap50": 0.04158415841584161
+   }
+  ]
+ },
+ "plastic_bottle": {
+  "dev_gt": 170,
+  "history": [
+   {
+    "queries": [
+     "a plastic bottle",
+     "a plastic jug"
+    ],
+    "ap50": 0.4383561465078398
+   }
+  ]
+ },
+ "plastic_container": {
+  "dev_gt": 123,
+  "history": [
+   {
+    "queries": [
+     "a plastic food container",
+     "a plastic cup",
+     "a yogurt tub",
+     "a plastic lid"
+    ],
+    "ap50": 0.1891256600821487
+   }
+  ]
+ },
+ "metal_can": {
+  "dev_gt": 156,
+  "history": [
+   {
+    "queries": [
+     "an aluminum can",
+     "a drink can",
+     "a tin can"
+    ],
+    "ap50": 0.6316999993425876
+   },
+   {
+    "dropped": "a tin can",
+    "queries": [
+     "an aluminum can",
+     "a drink can"
+    ],
+    "ap50": 0.6382781559524568
+   }
+  ]
+ },
+ "foil": {
+  "dev_gt": 25,
+  "history": [
+   {
+    "queries": [
+     "aluminum foil",
+     "an aluminum tray"
+    ],
+    "ap50": 0.024752475247524754
+   },
+   {
+    "dropped": "an aluminum tray",
+    "queries": [
+     "aluminum foil"
+    ],
+    "ap50": 0.04950495049504951
+   }
+  ]
+ },
+ "glass_bottle": {
+  "dev_gt": 50,
+  "history": [
+   {
+    "queries": [
+     "a glass bottle",
+     "a glass jar"
+    ],
+    "ap50": 0.06914735429586914
+   }
+  ]
+ },
+ "carton": {
+  "dev_gt": 20,
+  "history": [
+   {
+    "queries": [
+     "a milk carton",
+     "a juice box"
+    ],
+    "ap50": 0.104989070335605
+   },
+   {
+    "dropped": "a juice box",
+    "queries": [
+     "a milk carton"
+    ],
+    "ap50": 0.11152365236523652
+   }
+  ]
+ },
+ "paper_cup": {
+  "dev_gt": 28,
+  "history": [
+   {
+    "queries": [
+     "a paper coffee cup"
+    ],
+    "ap50": 0.19983498349834997
+   }
+  ]
+ },
+ "cardboard": {
+  "dev_gt": 99,
+  "history": [
+   {
+    "queries": [
+     "a cardboard box",
+     "a piece of cardboard",
+     "a cereal box"
+    ],
+    "ap50": 0.29117090331410367
+   }
+  ]
+ },
+ "paper": {
+  "dev_gt": 59,
+  "history": [
+   {
+    "queries": [
+     "a newspaper",
+     "a sheet of paper",
+     "a magazine",
+     "an envelope"
+    ],
+    "ap50": 0.03082156041691126
+   },
+   {
+    "dropped": "a newspaper",
+    "queries": [
+     "a sheet of paper",
+     "a magazine",
+     "an envelope"
+    ],
+    "ap50": 0.04703795379537955
+   },
+   {
+    "dropped": "a magazine",
+    "queries": [
+     "a sheet of paper",
+     "an envelope"
+    ],
+    "ap50": 0.05631089424731947
+   }
+  ]
+ }
+}

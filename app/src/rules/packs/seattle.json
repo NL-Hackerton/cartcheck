@@ -1,0 +1,136 @@
+{
+  "id": "seattle",
+  "name": "Seattle",
+  "agency": "Seattle Public Utilities (SPU)",
+  "checked": "2026-12-14",
+  "cartNote": "Seattle recycling must be empty, clean and dry, and items must be bigger than 3 inches.",
+  "guide": "sort",
+  "sources": {
+    "sort": {
+      "title": "SPU: How to Sort at Home",
+      "url": "https://www.seattle.gov/utilities/your-services/collection-and-disposal/how-to-sort-at-home"
+    }
+  },
+  "rules": {
+    "plastic_bag": {
+      "verdict": "reject",
+      "where": "Garbage",
+      "source": "sort",
+      "quote": "Plastics bags, wraps & wrappers: frozen food bags, candy wrappers, produce sticker, dirty food containers and plastic bags"
+    },
+    "plastic_film": {
+      "verdict": "reject",
+      "where": "Garbage",
+      "source": "sort",
+      "quote": "Plastics bags, wraps & wrappers: frozen food bags, candy wrappers, produce sticker, dirty food containers and plastic bags"
+    },
+    "foam": {
+      "verdict": "reject",
+      "where": "Garbage",
+      "source": "sort",
+      "quote": "Foam: trays, instant food container, and foam blocks"
+    },
+    "food_waste": {
+      "verdict": "reject",
+      "where": "Compost cart",
+      "source": "sort",
+      "quote": "All recycling must be empty, clean, and dry to be ready for recycling. No foods or liquids, because they ruin other recyclables."
+    },
+    "pizza_box": {
+      "verdict": "reject",
+      "where": "Compost cart",
+      "source": "sort",
+      "quote": "Food soiled and shredded paper: pizza boxes, napkins, paper towels, greasy food wrappers, and dirty plain paper plates"
+    },
+    "tissue": {
+      "verdict": "reject",
+      "where": "Compost cart",
+      "source": "sort",
+      "quote": "Food soiled and shredded paper: pizza boxes, napkins, paper towels, greasy food wrappers, and dirty plain paper plates"
+    },
+    "textile": {
+      "verdict": "check",
+      "where": "Not on the recycling list; check SPU's Where Does It Go? tool",
+      "source": "sort",
+      "quote": "Focus on these five categories: Paper ... Cardboard ... Plastic containers, bottles, jug and tubs ... Metal cans and scrap ... Glass bottles and jars"
+    },
+    "tangler": {
+      "verdict": "reject",
+      "where": "Garbage",
+      "source": "sort",
+      "quote": "Other garbage: broken dishes, hoses, dryer lint, loose bottle caps, kitchen grease"
+    },
+    "battery": {
+      "verdict": "reject",
+      "where": "Special item collection",
+      "source": "sort",
+      "quote": "Batteries & Fluorescent Light Bulbs"
+    },
+    "electronics": {
+      "verdict": "reject",
+      "where": "Special item collection",
+      "source": "sort",
+      "quote": "Do not put electronics, hazardous, and medical waste in the garbage."
+    },
+    "glassware": {
+      "verdict": "reject",
+      "where": "Garbage",
+      "source": "sort",
+      "quote": "Glass bottles and jars: no drink glasses or window glass"
+    },
+    "plastic_bottle": {
+      "verdict": "accept",
+      "where": "Recycling cart",
+      "source": "sort",
+      "quote": "Plastic containers, bottles, jug and tubs: milk jugs, plastic soap bottles, yogurt and sauce tubs"
+    },
+    "plastic_container": {
+      "verdict": "accept",
+      "where": "Recycling cart",
+      "source": "sort",
+      "quote": "Plastic containers, bottles, jug and tubs: milk jugs, plastic soap bottles, yogurt and sauce tubs"
+    },
+    "metal_can": {
+      "verdict": "accept",
+      "where": "Recycling cart",
+      "source": "sort",
+      "quote": "Metal cans and scrap: aluminum cans, steel cans and clean foil trays"
+    },
+    "foil": {
+      "verdict": "accept",
+      "where": "Recycling cart (clean foil trays)",
+      "source": "sort",
+      "quote": "Metal cans and scrap: aluminum cans, steel cans and clean foil trays"
+    },
+    "glass_bottle": {
+      "verdict": "accept",
+      "where": "Recycling cart",
+      "source": "sort",
+      "quote": "Glass bottles and jars: no drink glasses or window glass"
+    },
+    "carton": {
+      "verdict": "check",
+      "where": "Not named on this page; check SPU's Where Does It Go? tool",
+      "source": "sort",
+      "quote": "Focus on these five categories: Paper ... Cardboard ... Plastic containers, bottles, jug and tubs ... Metal cans and scrap ... Glass bottles and jars"
+    },
+    "paper_cup": {
+      "verdict": "check",
+      "where": "Not named on this page; check SPU's Where Does It Go? tool",
+      "source": "sort",
+      "quote": "Focus on these five categories: Paper ... Cardboard ... Plastic containers, bottles, jug and tubs ... Metal cans and scrap ... Glass bottles and jars"
+    },
+    "cardboard": {
+      "verdict": "accept",
+      "where": "Recycling cart (flatten)",
+      "source": "sort",
+      "quote": "Cardboard: flatten cardboard so it takes up less room. Labels and tape are okay"
+    },
+    "paper": {
+      "verdict": "accept",
+      "where": "Recycling cart",
+      "source": "sort",
+      "quote": "Paper: newspaper, magazines, paperboard cereal boxes, and office paper"
+    }
+  }
+}
