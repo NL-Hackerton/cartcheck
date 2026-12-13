@@ -3,7 +3,7 @@
 **One photo of an open recycling cart → every item that does not belong, the city's own rule for it, and a printable feedback tag. Runs entirely in the browser.**
 
 - Live app: https://nl-hackerton.github.io/cartcheck/
-- Demo video (2:22): https://youtu.be/xKLiqz0UfRc
+- Demo video (2:22): https://youtu.be/KJQt8NqQ5E0
 - On-device benchmark (measure your own phone): https://nl-hackerton.github.io/cartcheck/bench.html
 
 Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".

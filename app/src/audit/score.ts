@@ -91,7 +91,7 @@ export function scoreCart(verdicts: ItemVerdict[], policy: ScorePolicy = DEFAULT
   }
   if (bad.length >= policy.rejectItemCount) {
     status = 'reject';
-    reasons.push(`${bad.length} contaminants (limit ${policy.rejectItemCount - 1})`);
+    reasons.push(`${bad.length} contaminants (do not collect at ${policy.rejectItemCount} or more)`);
   }
   if (bad.length > 0 && areaShare >= policy.rejectAreaShare) {
     status = 'reject';
