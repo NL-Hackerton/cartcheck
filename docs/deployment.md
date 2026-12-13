@@ -12,7 +12,7 @@ This page describes how a city recycling team or a hauler could run CartCheck on
 ## Equipment and cost
 
 - Any recent phone or tablet with a camera and a current browser. WebGPU makes inference faster; devices without it fall back to WebAssembly.
-- One-time model download (about 160 MB) on Wi-Fi before the route; after that the app works offline.
+- One-time model download (about 191 MB for the two models) on Wi-Fi before the route; after that the app works offline. On a laptop GPU one photo takes about 2 seconds; phones have not been measured yet, and `bench.html` measures any device in a few minutes before a program commits to hardware.
 - Optional: a small Bluetooth receipt/label printer, or pre-printed tags that the auditor fills in from the screen.
 - Software cost: $0. The app is a static site; there is no server, account, or API key. Photos and audit records stay in the device's browser storage until the manager exports a CSV.
 
@@ -27,7 +27,7 @@ This page describes how a city recycling team or a hauler could run CartCheck on
 ## Pilot design (built into the Pilot tab)
 
 - Randomize carts on each route into control (no tag), educational tag, and community-norm tag, following the three-arm design used in the East Lansing personalized feedback study.
-- Use the sample-size calculator to choose the number of carts per arm (about 294 per arm to detect a drop from 30% to 20% of contaminated carts at α = 0.05, power 0.8).
+- Use the sample-size calculator to choose the number of carts per arm: about 860 per arm to detect a drop from 30% to 24% of contaminated carts (the 20% relative success bar) at α = 0.05 and power 0.8, or about 294 per arm for a larger drop from 30% to 20%.
 - Audit every pilot cart for two baseline weeks, then start tags. Compare the change in the share of contaminated carts in each tag arm against control (difference-in-differences).
 - Success bar: a relative reduction of at least 20% versus control (assumption informed by East Lansing's reported 22.5%).
 

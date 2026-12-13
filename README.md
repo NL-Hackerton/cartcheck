@@ -3,7 +3,7 @@
 **One photo of an open recycling cart → every item that does not belong, the city's own rule for it, and a printable feedback tag. Runs entirely in the browser.**
 
 - Live app: https://nl-hackerton.github.io/cartcheck/
-- Demo video (2:30): https://youtu.be/qzClKPKxlJc
+- Demo video (2:22): https://youtu.be/bTNMrDaugPI
 - On-device benchmark (measure your own phone): https://nl-hackerton.github.io/cartcheck/bench.html
 
 Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".
@@ -32,7 +32,17 @@ The Routes and Pilot screens can load a clearly labelled **synthetic** demo data
 
 All accuracy numbers on cart photos come from running the app's own two models in the browser (4-bit weights on WebGPU) through `bench.html`, then scoring the saved candidates with the scripts in [`eval/`](eval/).
 
-**Real recycling-container photos.** 41 openly licensed photos of carts, bins, boxes and dumpsters ([attribution](eval/cartset/attribution.json)), labelled by hand at image level (single annotator). A photo is contaminated if it shows an item the city does not accept.
+**Real recycling-container photos.** Two separate sets of openly licensed photos of carts, bins, boxes and dumpsters, labelled at image level (which of the 20 items are visible). A photo is contaminated if it shows an item the city does not accept. The two probability cut-offs were chosen on the first set (41 photos, [attribution](eval/cartset/attribution.json)); the second set (42 photos, [attribution](eval/cartset_test/attribution.json)) was collected afterwards (no photo overlaps the first set) and scored with nothing changed.
+
+Held-out set (42 photos):
+
+| City rules | Contaminated photos | Caught automatically | Precision of automatic flags | Caught incl. one-tap review | Clean carts passed with no flag |
+|---|---|---|---|---|---|
+| New York City | 24 of 42 | 71% | 74% | 88% | 12 of 18 |
+| San Francisco | 24 of 42 | 71% | 74% | 83% | 12 of 18 |
+| Seattle | 23 of 42 | 74% | 77% | 87% | 14 of 19 |
+
+Tuning set (41 photos, where the cut-offs were chosen):
 
 | City rules | Contaminated photos | Caught automatically | Precision of automatic flags | Caught incl. one-tap review | Clean carts passed with no flag |
 |---|---|---|---|---|---|
@@ -40,8 +50,9 @@ All accuracy numbers on cart photos come from running the app's own two models i
 | San Francisco | 26 of 41 | 69% | 78% | 85% | 10 of 15 |
 | Seattle | 25 of 41 | 64% | 73% | 80% | 10 of 16 |
 
-- The second stage is what makes the cart decision usable: ROC AUC for "is this cart contaminated?" rises from **0.59** with the detector alone to **0.74** with crop verification (NYC rules). 27% of photos need at least one confirmation tap.
-- The two probability cut-offs were chosen on these 41 photos. With the cut-off picked on one half and tested on the other (2-fold cross-validation, 50 repeats), held-out precision is **74%** and recall **60%** for NYC; treat that as the honest estimate.
+- The results hold on photos the cut-offs never saw: on the held-out set (NYC rules) 71% of contaminated carts are flagged automatically at 74% precision, and 88% are surfaced once the review queue is included; 31% of photos need at least one confirmation tap.
+- The second stage is what makes the cart decision usable: ROC AUC for "is this cart contaminated?" rises from **0.65** with the detector alone to **0.76** with crop verification on the held-out set (0.59 → 0.74 on the tuning set).
+- Labels: the project team labelled every photo; a second, blind labelling pass by a different vision-language model agrees on "contaminated under NYC rules" with Cohen's κ = 0.71 (held-out) and 0.70 (tuning), so the labels themselves carry some noise ([`label_agreement.py`](eval/label_agreement.py)).
 
 **Item detection on TACO** (litter photos, test split of 750 images, box IoU ≥ 0.5; detector queries were pruned on the separate dev split):
 
@@ -58,7 +69,7 @@ All accuracy numbers on cart photos come from running the app's own two models i
 | Beverage carton | 25 | 0.05 | 0.17 |
 | **Mean over 15 items with ≥5 boxes** | | **0.165** | **0.204** |
 
-AP50 per item. Candidates come from the browser detector; stage 2 here is the PyTorch SigLIP 2 reference. Verification helps most on bags, bottles and cartons and lowers cardboard; we have not yet analysed why.
+AP50 per item. Candidates come from the browser detector; stage 2 here is the PyTorch SigLIP 2 reference. Verification helps most on bags, bottles and cartons and lowers cardboard: on detector boxes that match a true cardboard box, the verifier's median probability for cardboard is 0.40 (0.75 for plastic bags), and on 24 of those 51 boxes another class scores higher, most often plastic film, carton or background.
 
 **Speed and cost.**
 
@@ -70,7 +81,7 @@ AP50 per item. Candidates come from the browser detector; stage 2 here is the Py
 Phones were not measured; `bench.html` measures any device in a few minutes.
 
 - Hosting is a static site; there is no server and no API key. Photos never leave the device.
-- The model download is one time and cached, so routes work offline.
+- The model download is one time and cached, so routes work offline. On the live site the first visit took 37 s to download and load both models on our connection, then 2.3 s for the first photo.
 
 What these numbers mean: zero-shot recognition of crumpled items in a cluttered cart is hard, so CartCheck is designed as an **auditor's assistant**: it surfaces likely contaminants with the rule attached and asks for a tap when unsure, rather than tagging residents automatically. A city can add a local problem item by adding a text query to [`items.json`](app/src/rules/items.json) and re-running `eval/verify_crops.py --write-text` for its verifier text embedding, with no model training.
 
@@ -110,14 +121,19 @@ Optional self-hosted models (for offline networks or local testing): `eval/fetch
 ### Reproduce the evaluation
 
 ```bash
-# 1) In a WebGPU browser open bench.html?set=cartset, run it and download the JSONL
-#    (results/browser_cart_final_2stage.jsonl is our run). TACO images are not redistributed:
+# 1) In a WebGPU browser open bench.html?set=cartset (and bench.html?set=./cartset_test/index.json),
+#    run it and download the JSONL (results/browser_cart_final_2stage.jsonl and
+#    results/browser_cartset_test_2stage.jsonl are our runs). TACO images are not redistributed:
 #    fetch them with eval/download_taco.py and serve an index.json next to them to bench them too.
 cd eval
 python prune_queries.py results/browser_taco_prune_input.jsonl          # detector queries (TACO dev split)
 python verify_crops.py results/browser_cart_final.jsonl cartset/images results/verify_cart.jsonl --write-text
 python cart_eval.py results/browser_cart_final_2stage.jsonl browser     # cart-photo evaluation (browser models)
 python verify_eval.py results/browser_cart_final_2stage.jsonl           # rule comparison, AUC, cross-validation
+python cart_eval.py results/browser_cartset_test_2stage.jsonl browser cartset_test   # held-out photos, same settings
+python verify_eval.py results/browser_cartset_test_2stage.jsonl --set cartset_test
+python label_agreement.py cartset_test cartset_test/labels.json cartset_test/labels_b.json
+python label_agreement.py cartset cartset/labels.json cartset/labels_b.json
 python verify_eval.py results/browser_cart_final_2stage.jsonl results/verify_taco.jsonl   # TACO test AP
 python export_summary.py                                                # numbers shown in the app
 ```
@@ -125,9 +141,10 @@ python export_summary.py                                                # number
 ## Limits
 
 - Contamination is estimated from item count and detected area, not weight; weight-based MRF audits are still needed for tonnage reporting.
-- TACO shows litter on the ground, not the inside of carts; the cart photo set is small (41 photos) and labelled by one person.
+- TACO shows litter on the ground, not the inside of carts; the cart photo sets are small (41 + 42 photos), and two independent labelling passes agree well but not perfectly (κ ≈ 0.7).
 - The three rule packs cover common items only and must be re-checked when cities change their guidance (every rule shows its check date).
-- Without WebGPU the CPU fallback is slow (about a minute per photo on our laptop); recent Chrome, Edge and Safari support WebGPU.
+- The browser verifier uses 4-bit weights; its scores differ from the full-precision SigLIP 2 (mean logit difference about 0.9 on our crops), which is why the cart results above come from the browser models themselves. `bench.html` feeds the original photo file while the audit screen first re-encodes it without metadata, so scores can differ slightly between the two.
+- Without WebGPU the CPU fallback is slow (more than a minute per photo on our laptop); recent Chrome, Edge and Safari support WebGPU.
 - The effect of the tags themselves has not been measured yet; that is what the pilot is for.
 
 ## What's next
@@ -145,7 +162,7 @@ python export_summary.py                                                # number
 | [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) (Google) and its [ONNX export](https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX) | Apache-2.0 | Stage 2: crop verification |
 | [Transformers.js](https://github.com/huggingface/transformers.js), ONNX Runtime Web | Apache-2.0, MIT | In-browser inference |
 | [TACO](http://tacodataset.org) | CC BY 4.0 (annotations) | Threshold tuning and evaluation (images not redistributed) |
-| Cart photos in `eval/cartset` and `app/public/samples` | CC BY / CC BY-SA, see [attribution.json](eval/cartset/attribution.json) | Evaluation and demo |
+| Cart photos in `eval/cartset`, `eval/cartset_test` and `app/public/samples` | CC BY / CC BY-SA / CC0, see [cartset](eval/cartset/attribution.json) and [cartset_test](eval/cartset_test/attribution.json) attribution | Evaluation and demo |
 | React, Vite, Tailwind CSS, Chart.js, react-chartjs-2, jsPDF, qrcode-generator | MIT | App |
 | Dexie | Apache-2.0 | On-device storage |
 

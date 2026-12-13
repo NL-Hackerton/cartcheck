@@ -1,0 +1,193 @@
+{
+ "description": "Held-out image-level item presence labels for openly licensed photos of recycling and trash containers, collected after the app's cut-offs were frozen. Primary annotator: project author, visual review of each photo on 2026-12-14. labels_b.json is an independent blind second pass by a different vision-language model. 'items' lists every vocabulary item clearly visible inside or overflowing from the container.",
+ "images": {
+  "n0001": [
+   "plastic_bottle",
+   "glass_bottle",
+   "metal_can"
+  ],
+  "n0002": [
+   "plastic_bottle",
+   "metal_can",
+   "paper_cup",
+   "plastic_bag",
+   "food_waste",
+   "tissue",
+   "foam",
+   "cardboard"
+  ],
+  "n0003": [
+   "metal_can"
+  ],
+  "n0004": [
+   "metal_can"
+  ],
+  "n0005": [
+   "plastic_bag",
+   "paper",
+   "tissue"
+  ],
+  "n0006": [
+   "metal_can"
+  ],
+  "n0007": [
+   "cardboard"
+  ],
+  "n0008": [
+   "plastic_bottle",
+   "plastic_container",
+   "glass_bottle",
+   "cardboard",
+   "paper"
+  ],
+  "n0009": [
+   "plastic_container",
+   "cardboard",
+   "glass_bottle"
+  ],
+  "n0010": [
+   "cardboard",
+   "paper",
+   "plastic_film"
+  ],
+  "n0011": [
+   "plastic_bag",
+   "cardboard"
+  ],
+  "n0012": [
+   "glass_bottle"
+  ],
+  "n0013": [
+   "plastic_bottle",
+   "paper_cup",
+   "cardboard",
+   "plastic_container",
+   "plastic_bag"
+  ],
+  "n0014": [
+   "plastic_bottle"
+  ],
+  "n0015": [
+   "paper"
+  ],
+  "n0016": [
+   "plastic_bottle",
+   "metal_can",
+   "paper",
+   "paper_cup",
+   "plastic_bag",
+   "tissue"
+  ],
+  "n0017": [
+   "cardboard",
+   "electronics",
+   "plastic_bag"
+  ],
+  "n0018": [
+   "cardboard",
+   "foam"
+  ],
+  "n0019": [
+   "cardboard"
+  ],
+  "n0020": [
+   "glass_bottle",
+   "plastic_bottle"
+  ],
+  "n0021": [
+   "paper",
+   "plastic_bag",
+   "textile"
+  ],
+  "n0022": [
+   "plastic_bag",
+   "glass_bottle",
+   "cardboard",
+   "paper",
+   "metal_can"
+  ],
+  "n0023": [
+   "plastic_film",
+   "tangler",
+   "cardboard"
+  ],
+  "n0024": [
+   "plastic_bag"
+  ],
+  "n0025": [
+   "plastic_bottle",
+   "textile"
+  ],
+  "n0026": [
+   "cardboard",
+   "paper",
+   "plastic_bag"
+  ],
+  "n0027": [
+   "plastic_film",
+   "plastic_bag"
+  ],
+  "n0028": [
+   "glass_bottle",
+   "plastic_bottle"
+  ],
+  "n0029": [
+   "electronics",
+   "tangler"
+  ],
+  "n0030": [
+   "cardboard",
+   "paper"
+  ],
+  "n0031": [
+   "plastic_bag"
+  ],
+  "n0032": [
+   "plastic_container",
+   "metal_can",
+   "plastic_bag",
+   "plastic_bottle"
+  ],
+  "n0033": [
+   "plastic_bag"
+  ],
+  "n0034": [
+   "plastic_bottle",
+   "cardboard",
+   "plastic_container"
+  ],
+  "n0035": [
+   "paper"
+  ],
+  "n0036": [
+   "plastic_bag"
+  ],
+  "n0037": [
+   "plastic_bag",
+   "textile",
+   "cardboard"
+  ],
+  "n0038": [
+   "paper",
+   "plastic_film"
+  ],
+  "n0039": [
+   "plastic_bag",
+   "metal_can",
+   "plastic_bottle",
+   "plastic_film",
+   "plastic_container"
+  ],
+  "n0040": [
+   "plastic_bag",
+   "glass_bottle",
+   "plastic_bottle"
+  ],
+  "n0041": [
+   "plastic_bottle"
+  ],
+  "n0042": [
+   "paper"
+  ]
+ }
+}

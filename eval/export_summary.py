@@ -1,8 +1,11 @@
 """Collect eval/results into the compact summary the app shows (app/src/data/eval-summary.json).
 
 Sources:
-  results/cart_eval_browser.json   cart photos, two-stage model in the browser (cart_eval.py)
+  results/cart_eval_browser.json   tuning cart photos (eval/cartset), two-stage model in the browser (cart_eval.py)
   results/verify_eval_cart.json    ROC AUC and cross-validated operating point on the same run (verify_eval.py)
+  results/cart_eval_browser_cartset_test.json, results/verify_eval_cart_cartset_test.json
+                                   the same on the held-out photos (eval/cartset_test)
+  results/label_agreement_*.json   agreement between two independent labellings (label_agreement.py)
   results/verify_eval_taco.json    TACO test split AP, detector only vs. with verification (verify_eval.py)
   results/latency.json             measured seconds per photo
 """
@@ -35,19 +38,15 @@ def main() -> None:
         "cart": None,
         "latency": read("latency.json") or [],
     }
-    cart = read("cart_eval_browser.json")
-    vcart = read("verify_eval_cart.json")
-    if cart and vcart:
+    def cart_set(cart, vcart, agreement):
         nyc = vcart["cart"]["nyc"]
-        summary["cart"] = {
+        return {
             "photos": cart["cities"]["nyc"]["photos"],
             "reviewShare": round(cart["cities"]["nyc"]["review_share"], 3),
-            "cv": {
-                "precision": clean(nyc["verify"]["cv"]["precision"]),
-                "recall": clean(nyc["verify"]["cv"]["recall"]),
-                "aucDetector": clean(nyc["owl"]["auc"]),
-                "aucTwoStage": clean(nyc["verify"]["auc"]),
-            },
+            "aucDetector": clean(nyc["owl"]["auc"]),
+            "aucTwoStage": clean(nyc["verify"]["auc"]),
+            "cv": {"precision": clean(nyc["verify"]["cv"]["precision"]), "recall": clean(nyc["verify"]["cv"]["recall"])},
+            "labelKappa": agreement["cities"]["nyc"]["kappa"] if agreement else None,
             "cities": [
                 {
                     "city": CITY_NAMES.get(pid, pid),
@@ -62,6 +61,14 @@ def main() -> None:
                 }
                 for pid, r in cart["cities"].items()
             ],
+        }
+
+    cart, vcart = read("cart_eval_browser.json"), read("verify_eval_cart.json")
+    test, vtest = read("cart_eval_browser_cartset_test.json"), read("verify_eval_cart_cartset_test.json")
+    if cart and vcart:
+        summary["cart"] = {
+            "tuning": cart_set(cart, vcart, read("label_agreement_cartset.json")),
+            "heldOut": cart_set(test, vtest, read("label_agreement_cartset_test.json")) if test and vtest else None,
         }
     vtaco = read("verify_eval_taco.json")
     if vtaco:

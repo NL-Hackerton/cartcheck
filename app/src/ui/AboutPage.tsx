@@ -20,6 +20,16 @@ interface CityRow {
   cleanTotal: number;
 }
 
+interface CartSet {
+  photos: number;
+  cities: CityRow[];
+  reviewShare: number;
+  aucDetector: number;
+  aucTwoStage: number;
+  cv: { precision: number; recall: number };
+  labelKappa: number | null;
+}
+
 interface LatencyRow {
   device: string;
   backend: string;
@@ -28,6 +38,37 @@ interface LatencyRow {
 }
 
 const f = (v: number | null, digits = 2) => (v === null || Number.isNaN(v) ? '—' : v.toFixed(digits));
+
+function CartTable({ set }: { set: CartSet }) {
+  return (
+    <table className="mt-1 w-full text-left">
+      <thead className="text-xs uppercase text-slate-500">
+        <tr>
+          <th>City rules</th>
+          <th>Contaminated photos</th>
+          <th>Caught automatically</th>
+          <th>Auto-flag precision</th>
+          <th>Caught incl. review queue</th>
+          <th>Clean carts passed</th>
+        </tr>
+      </thead>
+      <tbody>
+        {set.cities.map((c) => (
+          <tr key={c.city} className="border-t border-slate-100">
+            <td className="py-1 font-medium">{c.city}</td>
+            <td>{c.contaminated}</td>
+            <td>{f(c.autoFlagRecall)}</td>
+            <td>{f(c.autoFlagPrecision)}</td>
+            <td>{f(c.anyFlagRecall)}</td>
+            <td>
+              {c.cleanPassed}/{c.cleanTotal}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 const CREDITS = [
   ['OWLv2 (google/owlv2-base-patch16-ensemble)', 'Apache-2.0', 'Stage 1: open-vocabulary detector', 'https://huggingface.co/google/owlv2-base-patch16-ensemble'],
@@ -44,12 +85,8 @@ const CREDITS = [
 
 export function AboutPage() {
   const taco = summary.taco as { imagesTest: number; rows: TacoRow[]; note: string } | null;
-  const cart = summary.cart as {
-    photos: number;
-    cities: CityRow[];
-    reviewShare: number;
-    cv: { precision: number; recall: number; aucDetector: number; aucTwoStage: number };
-  } | null;
+  const cart = summary.cart as { tuning: CartSet; heldOut: CartSet | null } | null;
+  const auto = Math.round(vocabulary.verification.autoProbability * 100);
   const latency = summary.latency as LatencyRow[];
   return (
     <div className="mx-auto max-w-4xl space-y-6 text-sm leading-relaxed">
@@ -84,39 +121,28 @@ export function AboutPage() {
         </p>
         {cart && (
           <>
-            <h3 className="mt-3 font-semibold">Real cart photos ({cart.photos} openly licensed photos, image-level labels)</h3>
-            <table className="mt-1 w-full text-left">
-              <thead className="text-xs uppercase text-slate-500">
-                <tr>
-                  <th>City rules</th>
-                  <th>Contaminated photos</th>
-                  <th>Caught automatically</th>
-                  <th>Auto-flag precision</th>
-                  <th>Caught incl. review queue</th>
-                  <th>Clean carts passed</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cart.cities.map((c) => (
-                  <tr key={c.city} className="border-t border-slate-100">
-                    <td className="py-1 font-medium">{c.city}</td>
-                    <td>{c.contaminated}</td>
-                    <td>{f(c.autoFlagRecall)}</td>
-                    <td>{f(c.autoFlagPrecision)}</td>
-                    <td>{f(c.anyFlagRecall)}</td>
-                    <td>
-                      {c.cleanPassed}/{c.cleanTotal}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {cart.heldOut && (
+              <>
+                <h3 className="mt-3 font-semibold">
+                  Held-out cart photos ({cart.heldOut.photos} openly licensed photos collected after the cut-offs were fixed)
+                </h3>
+                <CartTable set={cart.heldOut} />
+                <p className="text-xs text-slate-500">
+                  No setting was changed for these photos. Share of photos that needed at least one auditor confirmation (NYC rules):{' '}
+                  {f(cart.heldOut.reviewShare)}. ROC AUC for "is this cart contaminated?": detector alone {f(cart.heldOut.aucDetector)}, with crop
+                  verification {f(cart.heldOut.aucTwoStage)}. Agreement between two independent labellings on "contaminated under NYC rules":
+                  Cohen's κ {f(cart.heldOut.labelKappa)}.
+                </p>
+              </>
+            )}
+            <h3 className="mt-3 font-semibold">Tuning cart photos ({cart.tuning.photos} openly licensed photos where the cut-offs were chosen)</h3>
+            <CartTable set={cart.tuning} />
             <p className="text-xs text-slate-500">
-              Share of photos that needed at least one auditor confirmation (NYC rules): {f(cart.reviewShare)}. The{' '}
-              {Math.round(vocabulary.verification.autoProbability * 100)}% auto-count cut-off was chosen on these photos; with the cut-off picked on
-              one half and tested on the other (2-fold cross-validation, 50 repeats) the held-out NYC precision is {f(cart.cv.precision)} and recall{' '}
-              {f(cart.cv.recall)}. Ranking quality for "is this cart contaminated?" (ROC AUC): detector alone {f(cart.cv.aucDetector)}, with crop
-              verification {f(cart.cv.aucTwoStage)}.
+              Share of photos that needed at least one auditor confirmation (NYC rules): {f(cart.tuning.reviewShare)}. The {auto}% auto-count
+              cut-off was chosen on these photos; with the cut-off picked on one half and tested on the other (2-fold cross-validation, 50 repeats)
+              the NYC precision is {f(cart.tuning.cv.precision)} and recall {f(cart.tuning.cv.recall)}. ROC AUC: detector alone{' '}
+              {f(cart.tuning.aucDetector)}, with crop verification {f(cart.tuning.aucTwoStage)}. Label agreement: Cohen's κ{' '}
+              {f(cart.tuning.labelKappa)}.
             </p>
           </>
         )}
@@ -177,7 +203,7 @@ export function AboutPage() {
         <h2 className="text-lg font-semibold">Limits</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Contamination is measured as item count and detected area, a proxy that cannot replace weight-based MRF audits.</li>
-          <li>TACO shows litter on the ground, not the inside of carts; the cart photo set is small and labelled by one person.</li>
+          <li>TACO shows litter on the ground, not the inside of carts; the cart photo sets are small.</li>
           <li>Rule packs cover three cities and must be re-checked when the city changes its guidance (each rule shows its check date).</li>
           <li>The pilot screens show the design and analysis; the effect of the tags still has to be measured on real routes.</li>
         </ul>

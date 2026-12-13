@@ -12,7 +12,7 @@ Reported per city: photos with a not-accepted item ("contaminated"), share caugh
 precision of automatic flags, share caught including the review queue, clean photos passed with no
 automatic flag, share of photos that need a confirmation; per item: presence precision/recall.
 
-usage: python cart_eval.py <bench.jsonl> <tag>
+usage: python cart_eval.py <bench.jsonl> <tag> [photo set dir under eval/, default cartset]
 """
 from __future__ import annotations
 
@@ -42,7 +42,8 @@ def decide(record: dict, vcfg: dict) -> list[dict]:
 def main() -> None:
     data = load(sys.argv[1])
     tag = sys.argv[2] if len(sys.argv) > 2 else "browser"
-    labels = json.loads((HERE / "cartset" / "labels.json").read_text())["images"]
+    photo_set = sys.argv[3] if len(sys.argv) > 3 else "cartset"
+    labels = json.loads((HERE / photo_set / "labels.json").read_text())["images"]
     items = load_items()
     vcfg = json.loads((HERE.parent / "app" / "src" / "rules" / "items.json").read_text())["verification"]
 
@@ -100,7 +101,7 @@ def main() -> None:
 
     secs = sorted(r.get("seconds", 0) for r in data.values())
     report = {
-        "dataset": f"{len(labels)} openly licensed photos (eval/cartset/attribution.json), single-annotator image-level labels",
+        "dataset": f"{len(labels)} openly licensed photos (eval/{photo_set}/attribution.json), image-level labels",
         "model": MODELS.get(tag, tag),
         "verification": vcfg,
         "presence": presence,
@@ -109,7 +110,8 @@ def main() -> None:
         "seconds_per_image_median": secs[len(secs) // 2],
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"cart_eval_{tag}.json").write_text(json.dumps(report, indent=1))
+    suffix = "" if photo_set == "cartset" else f"_{photo_set}"
+    (OUT / f"cart_eval_{tag}{suffix}.json").write_text(json.dumps(report, indent=1))
     for pid, c in cities.items():
         print(
             f"{pid:8s} contaminated={c['contaminated']} auto R={c['auto_recall']:.2f} P={c['auto_precision']} "

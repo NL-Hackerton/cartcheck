@@ -112,49 +112,98 @@
   "note": "Litter photos, not carts. Candidates come from the browser detector (top 20 per photo); stage 2 here is the PyTorch SigLIP 2 reference."
  },
  "cart": {
-  "photos": 41,
-  "reviewShare": 0.268,
-  "cv": {
-   "precision": 0.736,
-   "recall": 0.599,
+  "tuning": {
+   "photos": 41,
+   "reviewShare": 0.268,
    "aucDetector": 0.586,
-   "aucTwoStage": 0.736
+   "aucTwoStage": 0.736,
+   "cv": {
+    "precision": 0.736,
+    "recall": 0.599
+   },
+   "labelKappa": 0.699,
+   "cities": [
+    {
+     "city": "New York City",
+     "photos": 41,
+     "contaminated": 25,
+     "autoFlagRecall": 0.72,
+     "autoFlagPrecision": 0.783,
+     "anyFlagRecall": 0.88,
+     "cleanPassed": 11,
+     "cleanTotal": 16,
+     "reviewShare": 0.268
+    },
+    {
+     "city": "Seattle",
+     "photos": 41,
+     "contaminated": 25,
+     "autoFlagRecall": 0.64,
+     "autoFlagPrecision": 0.727,
+     "anyFlagRecall": 0.8,
+     "cleanPassed": 10,
+     "cleanTotal": 16,
+     "reviewShare": 0.268
+    },
+    {
+     "city": "San Francisco",
+     "photos": 41,
+     "contaminated": 26,
+     "autoFlagRecall": 0.692,
+     "autoFlagPrecision": 0.783,
+     "anyFlagRecall": 0.846,
+     "cleanPassed": 10,
+     "cleanTotal": 15,
+     "reviewShare": 0.268
+    }
+   ]
   },
-  "cities": [
-   {
-    "city": "New York City",
-    "photos": 41,
-    "contaminated": 25,
-    "autoFlagRecall": 0.72,
-    "autoFlagPrecision": 0.783,
-    "anyFlagRecall": 0.88,
-    "cleanPassed": 11,
-    "cleanTotal": 16,
-    "reviewShare": 0.268
+  "heldOut": {
+   "photos": 42,
+   "reviewShare": 0.31,
+   "aucDetector": 0.653,
+   "aucTwoStage": 0.764,
+   "cv": {
+    "precision": 0.663,
+    "recall": 0.507
    },
-   {
-    "city": "Seattle",
-    "photos": 41,
-    "contaminated": 25,
-    "autoFlagRecall": 0.64,
-    "autoFlagPrecision": 0.727,
-    "anyFlagRecall": 0.8,
-    "cleanPassed": 10,
-    "cleanTotal": 16,
-    "reviewShare": 0.268
-   },
-   {
-    "city": "San Francisco",
-    "photos": 41,
-    "contaminated": 26,
-    "autoFlagRecall": 0.692,
-    "autoFlagPrecision": 0.783,
-    "anyFlagRecall": 0.846,
-    "cleanPassed": 10,
-    "cleanTotal": 15,
-    "reviewShare": 0.268
-   }
-  ]
+   "labelKappa": 0.712,
+   "cities": [
+    {
+     "city": "New York City",
+     "photos": 42,
+     "contaminated": 24,
+     "autoFlagRecall": 0.708,
+     "autoFlagPrecision": 0.739,
+     "anyFlagRecall": 0.875,
+     "cleanPassed": 12,
+     "cleanTotal": 18,
+     "reviewShare": 0.31
+    },
+    {
+     "city": "Seattle",
+     "photos": 42,
+     "contaminated": 23,
+     "autoFlagRecall": 0.739,
+     "autoFlagPrecision": 0.773,
+     "anyFlagRecall": 0.87,
+     "cleanPassed": 14,
+     "cleanTotal": 19,
+     "reviewShare": 0.286
+    },
+    {
+     "city": "San Francisco",
+     "photos": 42,
+     "contaminated": 24,
+     "autoFlagRecall": 0.708,
+     "autoFlagPrecision": 0.739,
+     "anyFlagRecall": 0.833,
+     "cleanPassed": 12,
+     "cleanTotal": 18,
+     "reviewShare": 0.286
+    }
+   ]
+  }
  },
  "latency": [
   {

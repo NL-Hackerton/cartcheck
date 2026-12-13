@@ -1,0 +1,217 @@
+{
+ "description": "Independent blind second labelling pass (vision-language model, different family from the primary annotator).",
+ "images": {
+  "n0001": [
+   "plastic_bottle",
+   "glass_bottle",
+   "metal_can"
+  ],
+  "n0002": [
+   "plastic_bag",
+   "plastic_film",
+   "food_waste",
+   "tissue",
+   "plastic_bottle",
+   "plastic_container",
+   "metal_can",
+   "glass_bottle",
+   "paper_cup",
+   "cardboard",
+   "paper"
+  ],
+  "n0003": [
+   "metal_can"
+  ],
+  "n0004": [
+   "metal_can"
+  ],
+  "n0005": [
+   "paper",
+   "paper_cup",
+   "plastic_bottle",
+   "plastic_container",
+   "metal_can"
+  ],
+  "n0006": [
+   "metal_can"
+  ],
+  "n0007": [
+   "cardboard",
+   "plastic_film"
+  ],
+  "n0008": [
+   "plastic_bottle",
+   "plastic_container",
+   "metal_can",
+   "glass_bottle",
+   "cardboard"
+  ],
+  "n0009": [
+   "plastic_bottle",
+   "plastic_container",
+   "glass_bottle",
+   "cardboard",
+   "paper"
+  ],
+  "n0010": [
+   "cardboard",
+   "paper"
+  ],
+  "n0011": [
+   "plastic_bag",
+   "cardboard"
+  ],
+  "n0012": [
+   "glass_bottle"
+  ],
+  "n0013": [
+   "plastic_bottle",
+   "plastic_container",
+   "paper_cup",
+   "cardboard",
+   "tissue",
+   "plastic_bag"
+  ],
+  "n0014": [
+   "plastic_bottle"
+  ],
+  "n0015": [
+   "cardboard"
+  ],
+  "n0016": [
+   "plastic_bottle",
+   "metal_can",
+   "paper_cup",
+   "paper",
+   "plastic_bag",
+   "plastic_film"
+  ],
+  "n0017": [
+   "cardboard",
+   "electronics"
+  ],
+  "n0018": [
+   "cardboard",
+   "foam"
+  ],
+  "n0019": [
+   "cardboard"
+  ],
+  "n0020": [
+   "glass_bottle"
+  ],
+  "n0021": [
+   "paper",
+   "textile",
+   "plastic_bag"
+  ],
+  "n0022": [
+   "plastic_bag",
+   "plastic_film",
+   "paper",
+   "cardboard",
+   "paper_cup"
+  ],
+  "n0023": [
+   "plastic_film",
+   "food_waste",
+   "cardboard"
+  ],
+  "n0024": [
+   "plastic_bag"
+  ],
+  "n0025": [
+   "plastic_bottle",
+   "glass_bottle"
+  ],
+  "n0026": [
+   "cardboard",
+   "paper",
+   "plastic_bag",
+   "plastic_container"
+  ],
+  "n0027": [
+   "plastic_bag",
+   "plastic_film"
+  ],
+  "n0028": [
+   "glass_bottle",
+   "metal_can",
+   "plastic_bottle"
+  ],
+  "n0029": [
+   "electronics",
+   "tangler"
+  ],
+  "n0030": [
+   "cardboard",
+   "paper",
+   "tangler",
+   "plastic_container"
+  ],
+  "n0031": [
+   "plastic_bag"
+  ],
+  "n0032": [
+   "plastic_bag",
+   "plastic_film",
+   "metal_can",
+   "plastic_bottle",
+   "plastic_container",
+   "paper_cup",
+   "tissue",
+   "cardboard",
+   "paper"
+  ],
+  "n0033": [
+   "plastic_bag",
+   "plastic_bottle"
+  ],
+  "n0034": [
+   "plastic_bottle",
+   "paper_cup",
+   "cardboard",
+   "foil"
+  ],
+  "n0035": [
+   "paper",
+   "plastic_container"
+  ],
+  "n0036": [
+   "plastic_bag",
+   "metal_can",
+   "glass_bottle",
+   "plastic_film"
+  ],
+  "n0037": [
+   "plastic_bag",
+   "textile",
+   "cardboard"
+  ],
+  "n0038": [
+   "glass_bottle",
+   "plastic_container",
+   "paper"
+  ],
+  "n0039": [
+   "plastic_bottle",
+   "plastic_film",
+   "metal_can",
+   "plastic_container"
+  ],
+  "n0040": [
+   "plastic_bag",
+   "plastic_bottle",
+   "glass_bottle",
+   "metal_can"
+  ],
+  "n0041": [
+   "plastic_bottle",
+   "paper_cup",
+   "metal_can"
+  ],
+  "n0042": [
+   "paper"
+  ]
+ }
+}

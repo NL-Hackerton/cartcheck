@@ -16,8 +16,9 @@ items. We report ROC AUC (threshold-free) and held-out precision/recall at an op
 by 2-fold cross-validation repeated over random splits (lowest threshold with train precision >= 0.8).
 TACO (test split): box AP50 per item for the box rules.
 
-usage: python verify_eval.py <cart.jsonl> [<taco.jsonl>]
-  writes results/verify_eval_cart.json, or results/verify_eval_taco.json when a TACO file is given
+usage: python verify_eval.py <cart.jsonl> [<taco.jsonl>] [--set <photo set dir under eval/, default cartset>]
+  writes results/verify_eval_cart.json (verify_eval_cart_<set>.json for another photo set),
+  or results/verify_eval_taco.json when a TACO file is given
 """
 from __future__ import annotations
 
@@ -124,8 +125,14 @@ def cv_operating_point(scores, truth, reps=50, min_precision=0.8):
 
 
 def main() -> None:
-    cart = load(sys.argv[1])
-    labels = json.loads((HERE / "cartset" / "labels.json").read_text())["images"]
+    args = sys.argv[1:]
+    photo_set = "cartset"
+    if "--set" in args:
+        i = args.index("--set")
+        photo_set = args[i + 1]
+        del args[i : i + 2]
+    cart = load(args[0])
+    labels = json.loads((HERE / photo_set / "labels.json").read_text())["images"]
     report = {"cart": {}, "taco": {}}
     for pid, pack in load_packs().items():
         rejects = {i for i, r in pack["rules"].items() if r["verdict"] == "reject"}
@@ -137,8 +144,8 @@ def main() -> None:
             pos = [sc[n] for n in labels if truth[n]]
             neg = [sc[n] for n in labels if not truth[n]]
             report["cart"][pid][rule] = {"auc": auc(pos, neg), "cv": cv_operating_point(sc, truth), "scores": sc}
-    if len(sys.argv) > 2:
-        taco = load(sys.argv[2])
+    if len(args) > 1:
+        taco = load(args[1])
         gt = load_gt({n: (r["width"], r["height"]) for n, r in taco.items()})
         test = sorted(taco)
         for rule in BOX_RULES:
@@ -160,7 +167,8 @@ def main() -> None:
                     rows[iid] = round(ap_from(s_all, t_all, n_all), 3)
                     boxes[iid] = n_all
             report["taco"][rule] = {"images": len(test), "ap50": rows, "boxes": boxes, "mean": round(float(np.mean(list(rows.values()))), 3)}
-    name = "verify_eval_taco.json" if len(sys.argv) > 2 else "verify_eval_cart.json"
+    suffix = "" if photo_set == "cartset" else f"_{photo_set}"
+    name = "verify_eval_taco.json" if len(args) > 1 else f"verify_eval_cart{suffix}.json"
     (HERE / "results" / name).write_text(json.dumps(report, indent=1))
     for pid, rules in report["cart"].items():
         for r, v in rules.items():

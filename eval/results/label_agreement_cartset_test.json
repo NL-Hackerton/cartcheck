@@ -1,0 +1,145 @@
+{
+ "photos": 42,
+ "labels_a": "cartset_test/labels.json",
+ "labels_b": "cartset_test/labels_b.json",
+ "cities": {
+  "nyc": {
+   "agreement": 0.857,
+   "kappa": 0.712,
+   "contaminated_a": 24,
+   "contaminated_b": 22,
+   "disagreements": [
+    "n0005",
+    "n0007",
+    "n0010",
+    "n0025",
+    "n0030",
+    "n0038"
+   ]
+  },
+  "seattle": {
+   "agreement": 0.881,
+   "kappa": 0.761,
+   "contaminated_a": 23,
+   "contaminated_b": 22,
+   "disagreements": [
+    "n0005",
+    "n0007",
+    "n0010",
+    "n0030",
+    "n0038"
+   ]
+  },
+  "sf": {
+   "agreement": 0.881,
+   "kappa": 0.762,
+   "contaminated_a": 24,
+   "contaminated_b": 21,
+   "disagreements": [
+    "n0005",
+    "n0007",
+    "n0010",
+    "n0025",
+    "n0038"
+   ]
+  }
+ },
+ "items": {
+  "plastic_bag": {
+   "a": 18,
+   "b": 15,
+   "both": 15,
+   "kappa": 0.851
+  },
+  "plastic_film": {
+   "a": 5,
+   "b": 9,
+   "both": 3,
+   "kappa": 0.325
+  },
+  "foam": {
+   "a": 2,
+   "b": 1,
+   "both": 1,
+   "kappa": 0.656
+  },
+  "food_waste": {
+   "a": 1,
+   "b": 2,
+   "both": 1,
+   "kappa": 0.656
+  },
+  "tissue": {
+   "a": 3,
+   "b": 3,
+   "both": 1,
+   "kappa": 0.282
+  },
+  "textile": {
+   "a": 3,
+   "b": 2,
+   "both": 2,
+   "kappa": 0.788
+  },
+  "tangler": {
+   "a": 2,
+   "b": 2,
+   "both": 1,
+   "kappa": 0.475
+  },
+  "electronics": {
+   "a": 2,
+   "b": 2,
+   "both": 2,
+   "kappa": 1.0
+  },
+  "plastic_bottle": {
+   "a": 14,
+   "b": 16,
+   "both": 13,
+   "kappa": 0.793
+  },
+  "plastic_container": {
+   "a": 6,
+   "b": 11,
+   "both": 5,
+   "kappa": 0.495
+  },
+  "metal_can": {
+   "a": 9,
+   "b": 14,
+   "both": 8,
+   "kappa": 0.588
+  },
+  "foil": {
+   "a": 0,
+   "b": 1,
+   "both": 0,
+   "kappa": 0.0
+  },
+  "glass_bottle": {
+   "a": 8,
+   "b": 11,
+   "both": 7,
+   "kappa": 0.662
+  },
+  "paper_cup": {
+   "a": 3,
+   "b": 8,
+   "both": 3,
+   "kappa": 0.493
+  },
+  "cardboard": {
+   "a": 16,
+   "b": 18,
+   "both": 16,
+   "kappa": 0.901
+  },
+  "paper": {
+   "a": 12,
+   "b": 13,
+   "both": 10,
+   "kappa": 0.715
+  }
+ }
+}
