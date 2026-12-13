@@ -14,7 +14,9 @@ Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".
 
 Contamination in curbside recycling carts: plastic bags, film, foam, food and other items that are not accepted. On average 16.9% of what arrives at U.S. recycling facilities is contamination ([The Recycling Partnership, cited in OSTI 3015366](https://www.osti.gov/servlets/purl/3015366)), and 76% of recyclable material is lost at the household level before it ever reaches a facility ([Recycling Partnership, State of Recycling 2024](https://recyclingpartnership.org/wp-content/uploads/dlm_uploads/2024/01/Recycling-Partnership-State-of-Recycling-Report-1.12.24.pdf)). Cities already fight this with **cart tagging**: staff open carts on collection day and leave an "oops" tag. When East Lansing, Michigan sent personalized feedback to households, contamination fell **22.5%** against a control group ([Recycling Partnership case study](https://recyclingpartnership.org/case-study-personalized-recycling-education/)). But manual audits are slow, inconsistent, and the tags rarely say what exactly was wrong in *this* cart or why.
 
-**How we would measure whether it worked.** The metric is the share of audited carts with at least one contaminant on each route (plus contaminants per cart). Run CartCheck's built-in three-arm pilot: randomize carts on each route into control, educational tag, and community-norm tag; audit every pilot cart for two baseline weeks; then tag for four to six weeks and compare each tag arm's change against control (difference-in-differences). Success is a relative drop of at least 20% versus control, the size East Lansing achieved; detecting a drop from 30% to 24% of carts needs about 860 carts per arm, which the app computes. What we measured during the hackathon is the part a pilot depends on: whether the app finds contaminated carts in real photos, how fast it runs on a device, and what it costs (below).
+**How we would measure whether it worked.** The metric is the share of audited carts with at least one contaminant on each route (plus contaminants per cart). Run CartCheck's built-in three-arm pilot: randomize carts on each route into control, educational tag, and community-norm tag; audit every pilot cart for two baseline weeks; then tag for four to six weeks and compare each tag arm's change against control (difference-in-differences). Success is a relative drop of at least 20% versus control, the size East Lansing achieved; detecting a drop from 30% to 24% of carts needs about 860 carts per arm, which the app computes. The outcome is the auditor-reviewed audit, not the raw model flags (see Results). What we measured during the hackathon is the part a pilot depends on: whether the app finds contaminated carts in real photos, how fast it runs on a device, and what it costs (below).
+
+**What success would be worth (scenario, not a measurement).** With the Impact tab's defaults, a program collecting 50,000 tons of curbside recycling a year at the 16.9% average contamination carries about 8,450 tons of contamination. Auditing a quarter of its routes and reaching East Lansing's 22.5% reduction there would keep about 475 tons a year out of the recycling stream, roughly $66,500 a year at a $140/ton handling cost (a secondary-source figure; a city should use its own MRF contract price). Every input is editable in the app.
 
 ## What it does
 
@@ -29,6 +31,8 @@ Contamination in curbside recycling carts: plastic bags, film, foam, food and ot
 The Routes and Pilot screens can load a clearly labelled **synthetic** demo dataset to show how the analysis works; no effect size in this project is presented as measured.
 
 ## Results we measured
+
+**In one line:** on 42 held-out cart photos, CartCheck flags 71% of contaminated carts automatically at 74% precision, surfaces 88% once the auditor's review queue is included, and passes 12 of 18 clean carts with no flag (NYC rules).
 
 All accuracy numbers on cart photos come from running the app's own two models in the browser (4-bit weights on WebGPU) through `bench.html`, then scoring the saved candidates with the scripts in [`eval/`](eval/).
 
@@ -121,7 +125,7 @@ flowchart LR
 
 - `app/` — React + TypeScript + Vite. Both models run in a Web Worker with [Transformers.js](https://github.com/huggingface/transformers.js): the ONNX export of [OWLv2](https://huggingface.co/onnx-community/owlv2-base-patch16-ensemble-ONNX) proposes boxes, the image tower of [SigLIP 2](https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX) embeds each crop, and the main thread compares it with the precomputed text embeddings. Rule packs are plain JSON in `app/src/rules/packs/`.
 - `eval/` — evaluation harness shared with the app: the same `items.json`, the same post-processing (`common.py` mirrors `postprocess.ts`, `verify_eval.item_probs` mirrors `verify.ts`), detector query pruning on the TACO dev split (`prune_queries.py`), the PyTorch verifier reference and text embeddings (`verify_crops.py`), decision-rule comparison with cross-validation (`verify_eval.py`) and the cart-photo evaluation (`cart_eval.py`).
-- Unit tests (Vitest) cover the rule packs (every item has a rule and a cited source), cart scoring and review, the verifier probabilities, duplicate removal, the tag message rules, pilot randomization, the sample-size formula and the difference-in-differences.
+- Unit tests (Vitest) cover the rule packs (every item has a rule and a cited source), cart scoring and review, the verifier probabilities, duplicate removal, the tag message rules, pilot randomization, the sample-size formula and the difference-in-differences. GitHub Actions runs them before every deploy of the live app ([workflow](.github/workflows/pages.yml)).
 - Deployment plan for a city or hauler: [`docs/deployment.md`](docs/deployment.md).
 
 ### Run it locally
@@ -161,6 +165,8 @@ python export_summary.py                                                # number
 - TACO shows litter on the ground, not the inside of carts; the cart photo sets are small (41 + 42 photos), and two independent labelling passes agree well but not perfectly (κ ≈ 0.7).
 - The three rule packs cover common items only and must be re-checked when cities change their guidance (every rule shows its check date).
 - The browser verifier uses 4-bit weights; its scores differ from the full-precision SigLIP 2 (mean logit difference about 0.9 on our crops), which is why the cart results above come from the browser models themselves. `bench.html` feeds the original photo file while the audit screen first re-encodes it without metadata, so scores can differ slightly between the two.
+- On cart photos we measured whether each item type is present in the photo, not whether each box sits on the right object; box placement is measured only on TACO.
+- Phones were not measured. The cart photo sets are mostly bins seen from the side or at an angle, not the straight-down view an auditor would take, so field accuracy may differ.
 - Without WebGPU the CPU fallback is slow (more than a minute per photo on our laptop); recent Chrome, Edge and Safari support WebGPU.
 - The effect of the tags themselves has not been measured yet; that is what the pilot is for.
 
