@@ -1,9 +1,15 @@
 [
  {
-  "device": "Laptop, Apple M5 Pro, Chromium 158 (41 cart photos, both stages)",
+  "device": "Laptop, Apple M5 Pro, Chromium 158 (41 tuning cart photos, both stages)",
   "backend": "WebGPU: detector 4-bit/fp16, verifier 4-bit",
   "firstLoadMB": 191,
   "seconds": 2.07
+ },
+ {
+  "device": "Same laptop (42 held-out cart photos, both stages)",
+  "backend": "WebGPU: detector 4-bit/fp16, verifier 4-bit",
+  "firstLoadMB": 191,
+  "seconds": 1.48
  },
  {
   "device": "Same laptop, CPU only, other heavy jobs running (4 photos, detector stage only)",

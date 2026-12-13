@@ -3,7 +3,7 @@
 **One photo of an open recycling cart → every item that does not belong, the city's own rule for it, and a printable feedback tag. Runs entirely in the browser.**
 
 - Live app: https://nl-hackerton.github.io/cartcheck/
-- Demo video (2:22): https://youtu.be/bTNMrDaugPI
+- Demo video (2:22): https://youtu.be/xKLiqz0UfRc
 - On-device benchmark (measure your own phone): https://nl-hackerton.github.io/cartcheck/bench.html
 
 Built for Arbiter Hacks V1, Theme Track "Rethinking Waste".
@@ -53,6 +53,22 @@ Tuning set (41 photos, where the cut-offs were chosen):
 - The results hold on photos the cut-offs never saw: on the held-out set (NYC rules) 71% of contaminated carts are flagged automatically at 74% precision, and 88% are surfaced once the review queue is included; 31% of photos need at least one confirmation tap.
 - The second stage is what makes the cart decision usable: ROC AUC for "is this cart contaminated?" rises from **0.65** with the detector alone to **0.76** with crop verification on the held-out set (0.59 → 0.74 on the tuning set).
 - Labels: the project team labelled every photo; a second, blind labelling pass by a different vision-language model agrees on "contaminated under NYC rules" with Cohen's κ = 0.71 (held-out) and 0.70 (tuning), so the labels themselves carry some noise ([`label_agreement.py`](eval/label_agreement.py)).
+- Why the auditor stays in the loop: on the held-out set 6 of 18 clean carts still get an automatic flag. If a pilot counted the model's automatic flags alone (sensitivity 0.71, specificity 0.67), a true difference between arms would shrink to about 0.71 + 0.67 − 1 = 0.38 of its size, needing about 7 times as many carts. So the pilot outcome is the auditor-reviewed audit: the auditor checks every flagged item and adds missed ones before saving (the Pilot tab says so next to the sample size).
+
+Which items it gets right on the held-out photos (an item counts as found when it is shown on screen, ≥20% probability):
+
+| Item | Photos with it | Precision | Recall | Photos wrongly showing it |
+|---|---|---|---|---|
+| Plastic bag | 18 | 0.75 | 0.83 | 5 |
+| Cardboard / paperboard box | 16 | 0.92 | 0.75 | 1 |
+| Plastic bottle / jug | 14 | 0.92 | 0.86 | 1 |
+| Paper / newspaper / mail | 12 | 1.00 | 0.17 | 0 |
+| Metal can | 9 | 0.53 | 0.89 | 7 |
+| Glass bottle / jar | 8 | 0.50 | 0.12 | 1 |
+| Rigid plastic container / cup | 6 | 0.42 | 0.83 | 7 |
+| Plastic film / wrapper | 5 | 0.22 | 0.40 | 7 |
+
+Bags, bottles and cardboard are reliable. Plastic film is shown on 7 photos that have none, but only one of those carts was otherwise clean. The 6 automatic flags on clean held-out carts come from a plastic bag (2 photos) and one photo each of film with food scraps, foam, electronics and clothing. Rigid containers and metal cans are over-reported, and paper and glass are often missed, but all four are accepted in the three cities, so these errors do not change a cart's verdict. Items with fewer than five photos are in [`cart_eval_browser_cartset_test.json`](eval/results/cart_eval_browser_cartset_test.json).
 
 **Item detection on TACO** (litter photos, test split of 750 images, box IoU ≥ 0.5; detector queries were pruned on the separate dev split):
 
@@ -75,7 +91,8 @@ AP50 per item. Candidates come from the browser detector; stage 2 here is the Py
 
 | Device | Backend | One-time download | Seconds per photo |
 |---|---|---|---|
-| Laptop, Apple M5 Pro, Chromium (41 cart photos) | WebGPU, both stages | 191 MB | 2.1 (detector 0.8 + verifier 1.2) |
+| Laptop, Apple M5 Pro, Chromium (41 tuning cart photos) | WebGPU, both stages | 191 MB | 2.1 (detector 0.8 + verifier 1.2) |
+| Same laptop (42 held-out cart photos) | WebGPU, both stages | 191 MB | 1.5 (detector 0.5 + verifier 1.0) |
 | Same laptop, CPU only, under load | WASM, detector stage only | 226 MB | 73 |
 
 Phones were not measured; `bench.html` measures any device in a few minutes.

@@ -30,6 +30,7 @@ This page describes how a city recycling team or a hauler could run CartCheck on
 - Use the sample-size calculator to choose the number of carts per arm: about 860 per arm to detect a drop from 30% to 24% of contaminated carts (the 20% relative success bar) at α = 0.05 and power 0.8, or about 294 per arm for a larger drop from 30% to 20%.
 - Audit every pilot cart for two baseline weeks, then start tags. Compare the change in the share of contaminated carts in each tag arm against control (difference-in-differences).
 - Success bar: a relative reduction of at least 20% versus control (assumption informed by East Lansing's reported 22.5%).
+- Outcome measure: the saved audit after the auditor's review (every flagged item checked, missed items added). The model's automatic flags alone had sensitivity 0.71 and specificity 0.67 on our held-out photos; counting them unreviewed would shrink a true difference between arms to about 0.38 of its size and need about 7 times as many carts.
 
 ## Risks and safeguards
 

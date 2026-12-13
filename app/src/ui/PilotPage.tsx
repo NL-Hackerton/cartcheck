@@ -4,6 +4,12 @@ import { ARMS, assignArms, cartsPerArm } from '../pilot/assign';
 import { download, pilotSummary } from '../store/analysis';
 import { db } from '../store/db';
 import { SYNTHETIC_ASSUMPTIONS } from '../store/synthetic';
+import summary from '../data/eval-summary.json';
+
+/** Sensitivity and specificity of the automatic flags on the held-out cart photos (NYC rules). */
+const heldOutNyc = summary.cart?.heldOut?.cities.find((c) => c.city === 'New York City') ?? null;
+const autoSe = heldOutNyc ? heldOutNyc.autoFlagRecall : null;
+const autoSp = heldOutNyc ? heldOutNyc.cleanPassed / heldOutNyc.cleanTotal : null;
 
 const ARM_LABEL = { control: 'Control (no tag)', educational: 'Educational tag', community: 'Community-norm tag' } as const;
 
@@ -118,6 +124,14 @@ export function PilotPage() {
         <p className="text-xs text-slate-500">
           Defaults are assumptions: 30% of carts contaminated at baseline; 20% relative reduction as the success bar (East Lansing reported 22.5%).
         </p>
+        {autoSe !== null && autoSp !== null && (
+          <p className="text-xs text-slate-500">
+            Measure the pilot with reviewed audits: the auditor checks every flagged item and adds missed ones before saving. On our held-out photos
+            the model's automatic flags alone had sensitivity {autoSe.toFixed(2)} and specificity {autoSp.toFixed(2)}; errors like these shrink a
+            true difference between arms to about {(autoSe + autoSp - 1).toFixed(2)} of its size, which would need about{' '}
+            {Math.round(1 / (autoSe + autoSp - 1) ** 2)} times as many carts.
+          </p>
+        )}
       </section>
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4 lg:col-span-2">
